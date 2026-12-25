@@ -1,0 +1,1470 @@
+--- a/res/drawable/file_list_text_color.xml
++++ b/res/drawable/file_list_text_color.xml
+@@ -1,6 +1,5 @@
+ <?xml version="1.0" encoding="utf-8"?>
+-<selector
+-  xmlns:android="http://schemas.android.com/apk/res/android">
+-    <item android:state_selected="true" android:color="@color/WHITE" />
+-    <item android:color="@color/GRAY" />
++<selector xmlns:android="http://schemas.android.com/apk/res/android">
++    <item android:state_selected="true" android:color="#ff53d5fa" />
++    <item android:color="#ffe1e9ef" />
+ </selector>
+--- a/res/layout/activity_main.xml
++++ b/res/layout/activity_main.xml
+@@ -17,7 +17,7 @@
+             <include layout="@layout/main_left_bar" />
+             <include layout="@layout/main_state_layout" />
+             <include layout="@layout/main_right_bar" />
+-            <ImageView android:id="@id/photo_preview" android:layout_width="160.0px" android:layout_height="120.0px" android:layout_marginRight="24.0px" android:layout_alignParentRight="true" android:layout_centerVertical="true" />
++            <ImageView android:id="@id/photo_preview" android:layout_width="160.0px" android:layout_height="120.0px" android:layout_marginRight="112dp" android:layout_alignParentRight="true" android:layout_centerVertical="true" />
+             <include layout="@layout/main_setting_layout" />
+         </RelativeLayout>
+         <TextView android:textSize="22.0sp" android:textColor="#fff4f708" android:id="@id/test_version" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_margin="10.0dip" android:text="@string/test_version" />
+--- a/res/layout/activity_playback.xml
++++ b/res/layout/activity_playback.xml
+@@ -1,18 +1,19 @@
+ <?xml version="1.0" encoding="utf-8"?>
+-<FrameLayout android:background="@color/BLACK" android:layout_width="fill_parent" android:layout_height="fill_parent"
++<FrameLayout android:background="#ff0c131a" android:layout_width="fill_parent" android:layout_height="fill_parent"
+   xmlns:android="http://schemas.android.com/apk/res/android">
+-    <LinearLayout android:layout_gravity="center" android:orientation="vertical" android:id="@id/rootview" android:background="@color/BLACK" android:layout_width="fill_parent" android:layout_height="fill_parent">
+-        <RelativeLayout android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content">
+-            <ImageView android:id="@id/back" android:background="@drawable/back_selector" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_alignParentRight="true" android:layout_centerVertical="true" />
+-            <TextView android:textSize="26.0sp" android:textColor="@color/WHITE" android:gravity="center" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/playback_mode" android:layout_centerInParent="true" />
+-        </RelativeLayout>
+-        <View android:background="@android:drawable/title_bar" android:layout_width="fill_parent" android:layout_height="0.9dip" />
+-        <LinearLayout android:orientation="horizontal" android:id="@id/activity_playback" android:background="@color/BLACK" android:layout_width="fill_parent" android:layout_height="fill_parent"
++    <LinearLayout android:layout_gravity="center" android:orientation="vertical" android:id="@id/rootview" android:background="#ff0c131a" android:layout_width="fill_parent" android:layout_height="fill_parent">
++        <LinearLayout android:orientation="horizontal" android:gravity="center_vertical" android:paddingLeft="24dp" android:paddingRight="8dp" android:layout_width="match_parent" android:layout_height="64dp" android:background="#ff111b23">
++            <TextView android:text="@string/playback_mode" android:fontFamily="sans-serif-medium" android:textColor="@color/WHITE" android:textSize="26sp" android:layout_width="wrap_content" android:layout_height="wrap_content" />
++            <TextView android:gravity="right" android:text="@string/file_hint" android:textSize="16sp" android:textColor="#ffc1d4df" android:layout_marginRight="24dp" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" />
++            <ImageView android:id="@id/back" android:contentDescription="@string/back" android:src="@drawable/back_selector" android:padding="8dp" android:background="?android:attr/selectableItemBackground" android:layout_width="56dp" android:layout_height="56dp" />
++        </LinearLayout>
++        <View android:background="#ff263746" android:layout_width="match_parent" android:layout_height="1dp" />
++        <LinearLayout android:orientation="horizontal" android:id="@id/activity_playback" android:background="#ff0c131a" android:layout_width="fill_parent" android:layout_height="fill_parent"
+           xmlns:android="http://schemas.android.com/apk/res/android">
+-            <LinearLayout android:gravity="center" android:orientation="vertical" android:layout_width="wrap_content" android:layout_height="fill_parent" android:weightSum="3.0">
+-                <TextView android:textSize="18.0sp" android:textColor="@drawable/file_list_text_color" android:gravity="center_horizontal" android:id="@id/record_normal" android:layout_width="wrap_content" android:layout_height="0.0dip" android:text="@string/record_video" android:drawableTop="@drawable/file_list_record_selecotr" android:layout_weight="1.0" />
+-                <TextView android:textSize="18.0sp" android:textColor="@drawable/file_list_text_color" android:gravity="center_horizontal" android:id="@id/record_lock" android:layout_width="wrap_content" android:layout_height="0.0dip" android:layout_marginTop="16.0dip" android:text="@string/lock_video" android:drawableTop="@drawable/file_list_lock_selector" android:layout_weight="1.0" />
+-                <TextView android:textSize="18.0sp" android:textColor="@drawable/file_list_text_color" android:gravity="center_horizontal" android:id="@id/take_picture" android:layout_width="wrap_content" android:layout_height="0.0dip" android:layout_marginTop="16.0dip" android:text="@string/picture" android:drawableTop="@drawable/file_list_pic_selector" android:layout_weight="1.0" />
++            <LinearLayout android:gravity="center" android:orientation="vertical" android:layout_width="120dp" android:layout_height="fill_parent" android:weightSum="3.0">
++                <com.fvision.camera.export.CenteredTab android:textSize="18.0sp" android:textColor="@drawable/file_list_text_color" android:gravity="center" android:id="@id/record_normal" android:layout_width="match_parent" android:layout_height="0dp" android:background="@drawable/list_tab" android:drawablePadding="8dp" android:text="@string/record_video" android:drawableTop="@drawable/file_list_record_selecotr" android:layout_weight="1.0" />
++                <com.fvision.camera.export.CenteredTab android:textSize="18.0sp" android:textColor="@drawable/file_list_text_color" android:gravity="center" android:id="@id/record_lock" android:layout_width="match_parent" android:layout_height="0dp" android:background="@drawable/list_tab" android:drawablePadding="8dp" android:text="@string/lock_video" android:drawableTop="@drawable/file_list_lock_selector" android:layout_weight="1.0" />
++                <com.fvision.camera.export.CenteredTab android:textSize="18.0sp" android:textColor="@drawable/file_list_text_color" android:gravity="center" android:id="@id/take_picture" android:layout_width="match_parent" android:layout_height="0dp" android:background="@drawable/list_tab" android:drawablePadding="8dp" android:text="@string/picture" android:drawableTop="@drawable/file_list_pic_selector" android:layout_weight="1.0" />
+             </LinearLayout>
+             <FrameLayout android:id="@id/content" android:layout_width="fill_parent" android:layout_height="fill_parent" />
+         </LinearLayout>
+--- a/res/layout/contact_header.xml
++++ b/res/layout/contact_header.xml
+@@ -1,3 +1,4 @@
+ <?xml version="1.0" encoding="utf-8"?>
+-<TextView android:textSize="22.0sp" android:textColor="@color/WHITE" android:gravity="center_vertical" android:orientation="horizontal" android:background="@color/BLACK" android:paddingLeft="14.0dip" android:layout_width="fill_parent" android:layout_height="42.0dip"
+-  xmlns:android="http://schemas.android.com/apk/res/android" />
++<TextView xmlns:android="http://schemas.android.com/apk/res/android" android:textSize="17sp" android:fontFamily="sans-serif-medium" android:textColor="#ff8fe3fa"
++    android:background="#ff182732" android:gravity="center_vertical" android:paddingLeft="20dp"
++    android:layout_width="match_parent" android:layout_height="40dp" />
+--- a/res/layout/dialog_about.xml
++++ b/res/layout/dialog_about.xml
+@@ -1,7 +1,7 @@
+ <?xml version="1.0" encoding="utf-8"?>
+ <ScrollView android:layout_width="fill_parent" android:layout_height="fill_parent"
+   xmlns:android="http://schemas.android.com/apk/res/android">
+-    <LinearLayout android:orientation="vertical" android:background="#33000000" android:layout_width="fill_parent" android:layout_height="fill_parent">
++    <LinearLayout android:orientation="vertical" android:background="@drawable/camera_panel" android:layout_width="fill_parent" android:layout_height="fill_parent">
+         <LinearLayout android:orientation="vertical" android:padding="48.0px" android:layout_width="fill_parent" android:layout_height="wrap_content">
+             <TextView android:textSize="@dimen/about_text_size" android:textColor="@color/WHITE" android:id="@id/appversion" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="当前版本:" />
+             <TextView android:textSize="@dimen/about_text_size" android:textColor="@color/WHITE" android:id="@id/deviceversion" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="24.0px" android:text="固件版本:" />
+--- a/res/layout/dialog_setting.xml
++++ b/res/layout/dialog_setting.xml
+@@ -1,28 +1,37 @@
+ <?xml version="1.0" encoding="utf-8"?>
+-<LinearLayout android:orientation="vertical" android:background="#33000000" android:layout_width="fill_parent" android:layout_height="fill_parent"
++<LinearLayout android:orientation="vertical" android:background="@drawable/camera_panel" android:layout_width="fill_parent" android:layout_height="fill_parent"
+   xmlns:android="http://schemas.android.com/apk/res/android">
+-    <RelativeLayout android:paddingLeft="48.0px" android:paddingTop="18.0px" android:paddingRight="32.0px" android:paddingBottom="18.0px" android:layout_width="fill_parent" android:layout_height="wrap_content">
++    <RelativeLayout android:paddingLeft="28dp" android:paddingTop="18.0px" android:paddingRight="28dp" android:paddingBottom="18.0px" android:layout_width="fill_parent" android:layout_height="wrap_content">
+         <TextView android:textSize="@dimen/about_text_size" android:textColor="@color/WHITE" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/snapshot_voice" />
+         <CheckBox android:id="@id/cb_snapshow_voice" android:layout_width="wrap_content" android:layout_height="wrap_content" android:checked="true" android:button="@drawable/cb_check_selecter" android:layout_alignParentRight="true" android:layout_centerVertical="true" />
+     </RelativeLayout>
+-    <View android:background="@color/BLACK" android:layout_width="fill_parent" android:layout_height="0.9dip" />
++    <View android:background="#ff324652" android:layout_width="fill_parent" android:layout_height="0.9dip" />
+     <RelativeLayout android:id="@id/video_durtion_layout" android:paddingTop="18.0px" android:paddingBottom="18.0px" android:layout_width="fill_parent" android:layout_height="wrap_content">
+         <TextView android:textSize="@dimen/about_text_size" android:textColor="@color/WHITE" android:id="@id/tv_video_duration" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/video_duration" android:layout_centerHorizontal="true" />
+-        <RadioGroup android:gravity="center" android:orientation="horizontal" android:id="@id/video_durtion" android:paddingTop="18.0px" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_below="@id/tv_video_duration" android:layout_centerHorizontal="true">
+-            <RadioButton android:textSize="@dimen/about_text_size" android:textColor="@color/WHITE" android:gravity="center" android:id="@id/minute_1" android:layout_width="0.0dip" android:layout_height="wrap_content" android:text="@string/minute_1" android:layout_weight="1.0" />
+-            <RadioButton android:textSize="@dimen/about_text_size" android:textColor="@color/WHITE" android:gravity="center" android:id="@id/minute_2" android:layout_width="0.0dip" android:layout_height="wrap_content" android:text="@string/minute_2" android:layout_weight="1.0" />
+-            <RadioButton android:textSize="@dimen/about_text_size" android:textColor="@color/WHITE" android:gravity="center" android:id="@id/minute_3" android:layout_width="0.0dip" android:layout_height="wrap_content" android:text="@string/minute_3" android:layout_weight="1.0" />
++        <RadioGroup android:paddingLeft="24dp" android:paddingRight="24dp" android:gravity="center" android:orientation="horizontal" android:id="@id/video_durtion" android:paddingTop="18.0px" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_below="@id/tv_video_duration" android:layout_centerHorizontal="true">
++            <RadioButton android:buttonTint="#55d6fa" android:textSize="19sp" android:textColor="@color/WHITE" android:gravity="center" android:id="@id/minute_1" android:layout_width="0.0dip" android:layout_height="wrap_content" android:text="@string/minute_1" android:layout_weight="1.0" />
++            <RadioButton android:buttonTint="#55d6fa" android:textSize="19sp" android:textColor="@color/WHITE" android:gravity="center" android:id="@id/minute_2" android:layout_width="0.0dip" android:layout_height="wrap_content" android:text="@string/minute_2" android:layout_weight="1.0" />
++            <RadioButton android:buttonTint="#55d6fa" android:textSize="19sp" android:textColor="@color/WHITE" android:gravity="center" android:id="@id/minute_3" android:layout_width="0.0dip" android:layout_height="wrap_content" android:text="@string/minute_3" android:layout_weight="1.0" />
+         </RadioGroup>
+     </RelativeLayout>
+-    <View android:background="@color/BLACK" android:layout_width="fill_parent" android:layout_height="0.9dip" />
++    <View android:background="#ff324652" android:layout_width="fill_parent" android:layout_height="0.9dip" />
+     <RelativeLayout android:id="@id/speed_unit_layout" android:paddingTop="18.0px" android:paddingBottom="18.0px" android:layout_width="fill_parent" android:layout_height="wrap_content">
+-        <TextView android:textSize="@dimen/about_text_size" android:textColor="@color/WHITE" android:id="@id/tv_speed_unit" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/speed_unit" android:layout_centerHorizontal="true" />
+-        <RadioGroup android:gravity="center" android:orientation="horizontal" android:id="@id/speedUnitOsd" android:paddingTop="18.0px" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_below="@id/tv_speed_unit" android:layout_centerHorizontal="true">
+-            <RadioButton android:textSize="@dimen/about_text_size" android:textColor="@color/WHITE" android:gravity="center" android:id="@id/rbSpeedUnitKm" android:layout_width="0.0dip" android:layout_height="wrap_content" android:text="@string/speed_unit_km" android:layout_weight="1.0" />
+-            <RadioButton android:textSize="@dimen/about_text_size" android:textColor="@color/WHITE" android:gravity="center" android:id="@id/rbSpeedUnitMi" android:layout_width="0.0dip" android:layout_height="wrap_content" android:text="@string/speed_unit_mi" android:layout_weight="1.0" />
++        <TextView android:textSize="@dimen/about_text_size" android:textColor="@color/WHITE" android:id="@id/tv_speed_unit" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/speed_unit" android:layout_centerHorizontal="true" />
++        <RadioGroup android:paddingLeft="24dp" android:paddingRight="24dp" android:gravity="center" android:orientation="horizontal" android:id="@id/speedUnitOsd" android:paddingTop="18.0px" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_below="@id/tv_speed_unit" android:layout_centerHorizontal="true">
++            <RadioButton android:buttonTint="#55d6fa" android:textSize="19sp" android:textColor="@color/WHITE" android:gravity="center" android:id="@id/rbSpeedUnitAuto" android:layout_width="0.0dip" android:layout_height="wrap_content" android:minHeight="48.0dip" android:layout_weight="1.0" />
++            <RadioButton android:buttonTint="#55d6fa" android:textSize="19sp" android:textColor="@color/WHITE" android:gravity="center" android:id="@id/rbSpeedUnitKm" android:layout_width="0.0dip" android:layout_height="wrap_content" android:text="@string/speed_unit_km" android:minHeight="48.0dip" android:layout_weight="1.0" />
++            <RadioButton android:buttonTint="#55d6fa" android:textSize="19sp" android:textColor="@color/WHITE" android:gravity="center" android:id="@id/rbSpeedUnitMi" android:layout_width="0.0dip" android:layout_height="wrap_content" android:text="@string/speed_unit_mi" android:minHeight="48.0dip" android:layout_weight="1.0" />
+         </RadioGroup>
+     </RelativeLayout>
+     <RelativeLayout android:id="@id/debugInfo" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="wrap_content">
+         <TextView android:textSize="@dimen/about_text_size" android:textColor="@color/WHITE" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/developer_options" android:layout_centerInParent="true" />
+     </RelativeLayout>
++    <View android:background="#ff324652" android:layout_width="match_parent" android:layout_height="1dp" />
++    <LinearLayout android:orientation="horizontal" android:gravity="center_vertical" android:paddingTop="12dp" android:paddingBottom="12dp" android:paddingLeft="24dp" android:paddingRight="24dp" android:layout_width="match_parent" android:layout_height="wrap_content">
++        <Button android:id="@id/ll_format_ft" android:text="@string/format_tf" android:textAllCaps="false" android:textSize="17sp" android:textColor="#ffffb6bc"
++            android:background="@drawable/action_delete" android:layout_width="176dp" android:layout_height="48dp" />
++        <Space android:layout_weight="1" android:layout_width="0dp" android:layout_height="1dp" />
++        <Button android:id="@id/back" android:text="@string/back" android:textAllCaps="false" android:textSize="17sp" android:textColor="#ff032637"
++            android:background="@drawable/action_save" android:layout_width="120dp" android:layout_height="48dp" />
++    </LinearLayout>
+ </LinearLayout>
+--- a/res/layout/float_windows_tips_dialog.xml
++++ b/res/layout/float_windows_tips_dialog.xml
+@@ -1,19 +1,23 @@
+ <?xml version="1.0" encoding="utf-8"?>
+-<LinearLayout android:orientation="vertical" android:background="#ff303030" android:padding="25.0dip" android:layout_width="wrap_content" android:layout_height="wrap_content"
+-  xmlns:android="http://schemas.android.com/apk/res/android">
+-    <LinearLayout android:gravity="center" android:layout_width="fill_parent" android:layout_height="35.0dip">
+-        <TextView android:textSize="25.0dip" android:textColor="#ffffffff" android:id="@id/title" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/open_float_windows_fail" />
++<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="vertical" android:background="@drawable/camera_panel" android:padding="24dp" android:gravity="center_horizontal"
++    android:layout_width="wrap_content" android:layout_height="wrap_content">
++    <LinearLayout android:gravity="center" android:layout_width="match_parent" android:layout_height="wrap_content">
++
++        <TextView android:id="@id/title" android:text="@string/open_float_windows_fail" android:gravity="center"
++            android:textSize="23sp" android:textColor="@color/WHITE" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+     </LinearLayout>
+-    <View android:background="#ffa1a1a1" android:layout_width="fill_parent" android:layout_height="1.0dip" android:layout_marginLeft="15.0dip" android:layout_marginRight="15.0dip" />
+-    <LinearLayout android:gravity="center" android:layout_width="fill_parent" android:layout_height="70.0dip">
+-        <TextView android:textSize="17.0dip" android:textColor="#ffffffff" android:id="@id/content" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/float_windows_tips_content" />
+-    </LinearLayout>
+-    <LinearLayout android:gravity="center" android:orientation="horizontal" android:layout_width="300.0dip" android:layout_height="0.0dip" android:layout_weight="1.0">
+-        <LinearLayout android:gravity="center" android:orientation="horizontal" android:padding="10.0dip" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_weight="1.0">
+-            <Button android:textSize="17.0dip" android:textColor="#ffffffff" android:id="@id/cancel" android:background="@drawable/bg_btn_blue" android:layout_width="fill_parent" android:layout_height="50.0dip" android:text="@string/cancel" />
+-        </LinearLayout>
+-        <LinearLayout android:gravity="center" android:orientation="horizontal" android:padding="10.0dip" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_weight="1.0">
+-            <Button android:textSize="17.0dip" android:textColor="#ffffffff" android:id="@id/ok" android:background="@drawable/bg_btn_blue" android:layout_width="fill_parent" android:layout_height="50.0dip" android:text="@string/open_immediately" />
+-        </LinearLayout>
++    <ScrollView android:layout_marginTop="16dp" android:layout_marginBottom="20dp" android:layout_width="360dp" android:layout_height="wrap_content">
++        <TextView android:id="@id/content" android:textSize="18sp" android:lineSpacingExtra="4dp" android:textColor="#ffdae4ea"
++            android:gravity="center" android:layout_width="match_parent" android:layout_height="wrap_content" />
++    </ScrollView>
++    <LinearLayout android:gravity="center" android:layout_width="wrap_content" android:layout_height="wrap_content">
++        <Button android:id="@id/cancel" android:text="@string/cancel" android:gravity="center" android:textColor="#ffedf5fc" android:textAllCaps="false"
++        android:background="@drawable/action_cancel" android:textSize="17sp" android:minWidth="120dp" android:minHeight="48dp"
++        android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="4dp" android:layout_marginRight="4dp"
++        android:paddingLeft="20dp" android:paddingRight="20dp" android:paddingTop="10dp" android:paddingBottom="10dp" />
++        <Button android:id="@id/ok" android:text="@string/open_immediately" android:gravity="center" android:textColor="#ff032637" android:textAllCaps="false"
++        android:background="@drawable/action_save" android:textSize="17sp" android:minWidth="120dp" android:minHeight="48dp"
++        android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="4dp" android:layout_marginRight="4dp"
++        android:paddingLeft="20dp" android:paddingRight="20dp" android:paddingTop="10dp" android:paddingBottom="10dp" />
+     </LinearLayout>
+ </LinearLayout>
+--- a/res/layout/float_windows_tips_dialog_new.xml
++++ b/res/layout/float_windows_tips_dialog_new.xml
+@@ -1,22 +1,27 @@
+ <?xml version="1.0" encoding="utf-8"?>
+-<LinearLayout android:orientation="vertical" android:background="#ff303030" android:padding="25.0dip" android:layout_width="wrap_content" android:layout_height="wrap_content"
+-  xmlns:android="http://schemas.android.com/apk/res/android">
+-    <LinearLayout android:gravity="center" android:layout_width="fill_parent" android:layout_height="35.0dip">
+-        <ProgressBar android:id="@id/progressBar1" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+-        <TextView android:textSize="25.0dip" android:textColor="#ffffffff" android:id="@id/title" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="title" />
++<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="vertical" android:background="@drawable/camera_panel" android:padding="24dp" android:gravity="center_horizontal"
++    android:layout_width="wrap_content" android:layout_height="wrap_content">
++    <LinearLayout android:gravity="center" android:layout_width="match_parent" android:layout_height="wrap_content">
++        <ProgressBar android:id="@id/progressBar1" android:layout_width="28dp" android:layout_height="28dp" android:layout_marginRight="12dp" />
++        <TextView android:id="@id/title" android:text="@string/open_float_windows_fail" android:gravity="center"
++            android:textSize="23sp" android:textColor="@color/WHITE" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+     </LinearLayout>
+-    <View android:background="#ffa1a1a1" android:layout_width="fill_parent" android:layout_height="1.0dip" android:layout_marginLeft="15.0dip" android:layout_marginRight="15.0dip" />
+-    <ScrollView android:layout_width="fill_parent" android:layout_height="70.0dip">
+-        <LinearLayout android:gravity="center" android:layout_width="fill_parent" android:layout_height="fill_parent">
+-            <TextView android:textSize="17.0dip" android:textColor="#ffffffff" android:gravity="center" android:id="@id/content" android:layout_width="fill_parent" android:layout_height="fill_parent" />
++    <ScrollView android:layout_marginTop="16dp" android:layout_marginBottom="20dp" android:layout_width="360dp" android:layout_height="wrap_content">
++        <TextView android:id="@id/content" android:textSize="18sp" android:lineSpacingExtra="4dp" android:textColor="#ffdae4ea"
++            android:gravity="center" android:layout_width="match_parent" android:layout_height="wrap_content" />
++    </ScrollView>
++    <LinearLayout android:gravity="center" android:layout_width="wrap_content" android:layout_height="wrap_content">
++        <LinearLayout android:id="@id/cancel_layout" android:layout_width="wrap_content" android:layout_height="wrap_content">
++        <Button android:id="@id/cancel" android:text="@string/cancel" android:gravity="center" android:textColor="#ffedf5fc" android:textAllCaps="false"
++        android:background="@drawable/action_cancel" android:textSize="17sp" android:minWidth="120dp" android:minHeight="48dp"
++        android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="4dp" android:layout_marginRight="4dp"
++        android:paddingLeft="20dp" android:paddingRight="20dp" android:paddingTop="10dp" android:paddingBottom="10dp" />
+         </LinearLayout>
+-    </ScrollView>
+-    <LinearLayout android:gravity="center" android:orientation="horizontal" android:layout_width="300.0dip" android:layout_height="0.0dip" android:layout_weight="1.0">
+-        <LinearLayout android:gravity="center" android:orientation="horizontal" android:id="@id/cancel_layout" android:padding="10.0dip" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_weight="1.0">
+-            <Button android:textSize="17.0dip" android:textColor="#ffffffff" android:id="@id/cancel" android:background="@drawable/bg_btn_blue" android:layout_width="fill_parent" android:layout_height="50.0dip" android:text="@string/cancel" />
+-        </LinearLayout>
+-        <LinearLayout android:gravity="center" android:orientation="horizontal" android:id="@id/ok_layout" android:padding="10.0dip" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_weight="1.0">
+-            <Button android:textSize="17.0dip" android:textColor="#ffffffff" android:id="@id/ok" android:background="@drawable/bg_btn_blue" android:layout_width="fill_parent" android:layout_height="50.0dip" android:text="@string/open_immediately" />
++        <LinearLayout android:id="@id/ok_layout" android:layout_width="wrap_content" android:layout_height="wrap_content">
++        <Button android:id="@id/ok" android:text="@string/ok" android:gravity="center" android:textColor="#ff032637" android:textAllCaps="false"
++        android:background="@drawable/action_save" android:textSize="17sp" android:minWidth="120dp" android:minHeight="48dp"
++        android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="4dp" android:layout_marginRight="4dp"
++        android:paddingLeft="20dp" android:paddingRight="20dp" android:paddingTop="10dp" android:paddingBottom="10dp" />
+         </LinearLayout>
+     </LinearLayout>
+ </LinearLayout>
+--- a/res/layout/fragment_videoitem.xml
++++ b/res/layout/fragment_videoitem.xml
+@@ -1,7 +1,11 @@
+ <?xml version="1.0" encoding="utf-8"?>
+-<LinearLayout android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="48.0dip"
+-  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+-    <TextView android:textAppearance="?android:textAppearanceListItem" android:textColor="@color/WHITE" android:gravity="center" android:layout_gravity="center_vertical" android:id="@id/filename" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_margin="8.0px" android:layout_weight="6.0" />
+-    <TextView android:textAppearance="?android:textAppearanceListItem" android:textSize="12.0sp" android:textColor="@color/GRAY" android:gravity="center" android:layout_gravity="bottom|center|right" android:id="@id/file_time" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_weight="1.0" />
+-    <TextView android:textColor="@color/WHITE" android:layout_gravity="center_vertical" android:id="@id/delete" android:background="@drawable/adas_set_btn" android:padding="8.0px" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_margin="8.0px" android:text="@string/delete" />
++<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="horizontal" android:gravity="center_vertical" android:paddingLeft="20dp" android:paddingRight="8dp"
++    android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="60dp" android:background="@drawable/clip_row">
++    <TextView android:id="@id/filename" android:textColor="#fff6f9fb" android:fontFamily="sans-serif-medium" android:textSize="20sp"
++        android:maxLines="1" android:ellipsize="middle" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" />
++    <TextView android:id="@id/file_time" android:gravity="right" android:textSize="19sp" android:textColor="#ffcad9e4"
++        android:layout_marginLeft="12dp" android:layout_marginRight="16dp" android:layout_width="wrap_content" android:layout_height="wrap_content" />
++    <ImageButton android:id="@id/clip_lock" android:focusable="false" android:focusableInTouchMode="false" android:visibility="gone"
++        android:background="?android:attr/selectableItemBackground" android:src="@drawable/row_unlock" android:layout_width="56dp" android:layout_height="56dp" />
++    <TextView android:id="@id/delete" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/delete" />
+ </LinearLayout>
+--- a/res/layout/fragment_videoitem_list.xml
++++ b/res/layout/fragment_videoitem_list.xml
+@@ -1,3 +1,3 @@
+ <?xml version="1.0" encoding="utf-8"?>
+-<se.emilsjolander.stickylistheaders.StickyListHeadersListView android:name="com.lim.uvccamera.fragment.VideoListFragment" android:layout_width="fill_parent" android:layout_height="fill_parent" android:layout_marginLeft="16.0dip" android:layout_marginRight="16.0dip"
+-  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" />
++<se.emilsjolander.stickylistheaders.StickyListHeadersListView xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent"
++    android:divider="#ff24313b" android:dividerHeight="1dp" android:scrollbars="vertical" />
+--- a/res/layout/icon_view.xml
++++ b/res/layout/icon_view.xml
+@@ -1,8 +1,11 @@
+ <?xml version="1.0" encoding="utf-8"?>
+-<LinearLayout android:gravity="center" android:orientation="vertical" android:id="@id/layout" android:descendantFocusability="blocksDescendants" android:layout_width="fill_parent" android:layout_height="fill_parent"
+-  xmlns:android="http://schemas.android.com/apk/res/android">
+-    <RelativeLayout android:id="@id/main_icon_layout" android:background="@drawable/msin_icon_bg" android:layout_width="@dimen/main_icon_bg_size" android:layout_height="@dimen/main_icon_bg_size">
+-        <ImageView android:id="@id/main_icon_img" android:layout_width="@dimen/main_icon_size" android:layout_height="@dimen/main_icon_size" android:scaleType="center" android:layout_centerInParent="true" android:layout_centerHorizontal="true" android:layout_centerVertical="true" />
++<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@id/layout" android:gravity="center"
++    android:layout_width="match_parent" android:layout_height="match_parent">
++    <RelativeLayout android:id="@id/main_icon_layout" android:background="@drawable/live_control" android:gravity="center"
++        android:layout_width="match_parent" android:layout_height="match_parent">
++        <ImageView android:id="@id/main_icon_img" android:layout_width="36dp" android:layout_height="36dp" android:layout_centerHorizontal="true" />
++        <TextView android:id="@id/main_icon_text" android:layout_below="@id/main_icon_img" android:layout_centerHorizontal="true"
++            android:layout_marginTop="4dp" android:textSize="15sp" android:fontFamily="sans-serif-medium" android:textColor="#ffffffff"
++            android:gravity="center" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+     </RelativeLayout>
+-    <TextView android:textSize="18.0sp" android:textColor="#ffffffff" android:id="@id/main_icon_text" android:visibility="gone" android:descendantFocusability="blocksDescendants" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/app_name" />
+ </LinearLayout>
+--- a/res/layout/main_left_bar.xml
++++ b/res/layout/main_left_bar.xml
+@@ -1,22 +1,19 @@
+ <?xml version="1.0" encoding="utf-8"?>
+-<LinearLayout android:gravity="center_horizontal" android:orientation="vertical" android:id="@id/left_bar" android:layout_width="140.0dip" android:layout_height="fill_parent" android:layout_marginLeft="16.0px" android:layout_marginTop="32.0px" android:layout_marginBottom="32.0px" android:layout_alignParentLeft="true"
++<LinearLayout android:gravity="center_horizontal" android:orientation="vertical" android:id="@id/left_bar" android:layout_width="88dp" android:layout_height="fill_parent" android:layout_marginLeft="12dp" android:layout_marginTop="36dp" android:layout_marginBottom="12dp" android:layout_alignParentLeft="true"
+   xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+-    <LinearLayout android:gravity="center_vertical" android:orientation="vertical" android:id="@id/ll_camera_audio" android:padding="6.0px" android:layout_width="wrap_content" android:layout_height="0.0dip" android:layout_weight="1.0">
+-        <com.fvision.camera.view.customview.IconView android:layout_gravity="center_vertical" android:id="@id/iv_camera_audio" android:layout_width="wrap_content" android:layout_height="fill_parent" app:bg_nor="@mipmap/camera_audio_pressd" />
++    <LinearLayout android:gravity="center" android:orientation="vertical" android:id="@id/ll_camera_audio" android:paddingTop="4dp" android:paddingBottom="4dp" android:layout_width="wrap_content" android:layout_height="0.0dip" android:layout_weight="1.0">
++        <com.fvision.camera.view.customview.IconView android:layout_gravity="center" android:id="@id/iv_camera_audio" app:icon_name="@string/live_mic" android:layout_width="80dp" android:layout_height="76dp" app:bg_nor="@drawable/live_mic" />
+     </LinearLayout>
+-    <LinearLayout android:gravity="center_vertical" android:orientation="vertical" android:id="@id/ll_record" android:padding="6.0px" android:layout_width="wrap_content" android:layout_height="0.0dip" android:layout_weight="1.0">
+-        <com.fvision.camera.view.customview.IconView android:layout_gravity="center_vertical" android:id="@id/iv_record" android:layout_width="wrap_content" android:layout_height="fill_parent" app:bg_nor="@mipmap/record_press" />
++    <LinearLayout android:gravity="center" android:orientation="vertical" android:id="@id/ll_record" android:paddingTop="4dp" android:paddingBottom="4dp" android:layout_width="wrap_content" android:layout_height="0.0dip" android:layout_weight="1.0">
++        <com.fvision.camera.view.customview.IconView android:layout_gravity="center" android:id="@id/iv_record" app:icon_name="@string/live_record" android:layout_width="80dp" android:layout_height="76dp" app:bg_nor="@mipmap/record_press" />
+     </LinearLayout>
+-    <LinearLayout android:gravity="center_vertical" android:orientation="vertical" android:id="@id/ll_camera_lock" android:padding="6.0px" android:layout_width="wrap_content" android:layout_height="0.0dip" android:layout_weight="1.0">
+-        <com.fvision.camera.view.customview.IconView android:layout_gravity="center_vertical" android:id="@id/iv_camera_lock" android:layout_width="wrap_content" android:layout_height="fill_parent" app:bg_nor="@mipmap/lock_press" />
++    <LinearLayout android:gravity="center" android:orientation="vertical" android:id="@id/ll_camera_lock" android:paddingTop="4dp" android:paddingBottom="4dp" android:layout_width="wrap_content" android:layout_height="0.0dip" android:layout_weight="1.0">
++        <com.fvision.camera.view.customview.IconView android:layout_gravity="center" android:id="@id/iv_camera_lock" app:icon_name="@string/live_lock" android:layout_width="80dp" android:layout_height="76dp" app:bg_nor="@mipmap/lock_press" />
+     </LinearLayout>
+-    <LinearLayout android:orientation="vertical" android:id="@id/ll_snapshot" android:padding="6.0px" android:visibility="visible" android:layout_width="wrap_content" android:layout_height="0.0dip" android:layout_weight="1.0">
+-        <com.fvision.camera.view.customview.IconView android:layout_gravity="center_vertical" android:id="@id/iv_snapshot" android:layout_width="wrap_content" android:layout_height="fill_parent" app:bg_nor="@mipmap/takepicture_press" />
++    <LinearLayout android:orientation="vertical" android:id="@id/ll_snapshot" android:paddingTop="4dp" android:paddingBottom="4dp" android:visibility="visible" android:layout_width="wrap_content" android:layout_height="0.0dip" android:layout_weight="1.0">
++        <com.fvision.camera.view.customview.IconView android:layout_gravity="center" android:id="@id/iv_snapshot" app:icon_name="@string/live_photo" android:layout_width="80dp" android:layout_height="76dp" app:bg_nor="@mipmap/takepicture_press" />
+     </LinearLayout>
+-    <LinearLayout android:gravity="center_vertical" android:orientation="vertical" android:id="@id/ll_setting" android:padding="6.0px" android:layout_width="wrap_content" android:layout_height="0.0dip" android:layout_weight="1.0">
+-        <com.fvision.camera.view.customview.IconView android:layout_gravity="center_vertical" android:id="@id/iv_setting" android:layout_width="wrap_content" android:layout_height="fill_parent" app:bg_nor="@mipmap/setting_press" />
+-    </LinearLayout>
+-    <LinearLayout android:gravity="center_vertical" android:orientation="vertical" android:id="@id/back_layout" android:padding="6.0px" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="0.0dip" android:layout_weight="1.0">
+-        <com.fvision.camera.view.customview.IconView android:layout_gravity="center_vertical" android:id="@id/iv_back_mqfz" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="fill_parent" app:bg_nor="@mipmap/back_press" />
++    <LinearLayout android:gravity="center" android:orientation="vertical" android:id="@id/back_layout" android:paddingTop="4dp" android:paddingBottom="4dp" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="0.0dip" android:layout_weight="1.0">
++        <com.fvision.camera.view.customview.IconView android:layout_gravity="center" android:id="@id/iv_back_mqfz" app:icon_name="@string/live_back" android:visibility="gone" android:layout_width="80dp" android:layout_height="76dp" app:bg_nor="@mipmap/back_press" />
+     </LinearLayout>
+ </LinearLayout>
+--- a/res/layout/main_no_signal.xml
++++ b/res/layout/main_no_signal.xml
+@@ -1,13 +1,22 @@
+ <?xml version="1.0" encoding="utf-8"?>
+-<RelativeLayout android:id="@id/layout_no_signal" android:background="@drawable/logo_splash" android:layout_width="fill_parent" android:layout_height="fill_parent"
+-  xmlns:android="http://schemas.android.com/apk/res/android">
+-    <TextView android:textSize="20.0sp" android:textColor="@android:color/holo_red_dark" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/undetected_device" />
+-    <RelativeLayout android:id="@id/layout_undetected_device" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_centerHorizontal="true" android:layout_centerVertical="true">
+-        <ImageView android:id="@id/id_question_mark" android:background="@mipmap/usb" android:layout_width="120.0dip" android:layout_height="120.0dip" android:layout_centerHorizontal="true" />
+-        <TextView android:textSize="15.0sp" android:textColor="@color/WHITE" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="40.0dip" android:text="@string/no_connect_prompt1" android:layout_below="@id/id_question_mark" android:layout_centerHorizontal="true" />
++<com.fvision.camera.export.LiveStatus xmlns:android="http://schemas.android.com/apk/res/android"
++    android:id="@id/layout_no_signal" android:background="#0c141c" android:layout_width="match_parent" android:layout_height="match_parent">
++    <!-- Keep the vendor diagnostic handler's view types and IDs. -->
++    <RelativeLayout android:id="@id/layout_undetected_device" android:layout_width="0dp" android:layout_height="0dp">
++        <ImageView android:id="@id/id_question_mark" android:layout_width="0dp" android:layout_height="0dp" />
+     </RelativeLayout>
+-    <RelativeLayout android:id="@id/layout_insert_device2" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_centerHorizontal="true" android:layout_centerVertical="true">
+-        <TextView android:textSize="15.0sp" android:textColor="@color/WHITE" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="130.0dip" android:text="@string/insert_device2" android:layout_centerHorizontal="true" />
+-    </RelativeLayout>
+-    <TextView android:textColor="@color/WHITE" android:id="@id/device_model" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginRight="10.0dip" android:layout_marginBottom="10.0dip" android:layout_alignParentRight="true" android:layout_alignParentBottom="true" />
+-</RelativeLayout>
++    <RelativeLayout android:id="@id/layout_insert_device2" android:layout_width="0dp" android:layout_height="0dp" />
++    <TextView android:id="@id/device_model" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" />
++    <LinearLayout android:orientation="vertical" android:layout_centerInParent="true" android:gravity="center"
++        android:padding="24dp" android:layout_width="wrap_content" android:layout_height="wrap_content">
++        <ProgressBar android:layout_width="36dp" android:layout_height="36dp" android:indeterminateTint="#66ddff" />
++        <TextView android:id="@android:id/title" android:text="Starting the camera" android:textSize="25sp"
++            android:textColor="#f5faff" android:layout_marginTop="16dp" android:fontFamily="sans-serif-medium"
++            android:gravity="center" android:layout_width="wrap_content" android:layout_height="wrap_content" />
++        <TextView android:id="@android:id/text1" android:textSize="18sp" android:textColor="#c4d5df"
++            android:layout_marginTop="8dp" android:gravity="center" android:maxWidth="460dp"
++            android:layout_width="wrap_content" android:layout_height="wrap_content" />
++        <TextView android:id="@android:id/text2" android:textSize="16sp" android:textColor="#80ddf6"
++            android:layout_marginTop="14dp" android:layout_width="wrap_content" android:layout_height="wrap_content" />
++    </LinearLayout>
++</com.fvision.camera.export.LiveStatus>
+--- a/res/layout/main_right_bar.xml
++++ b/res/layout/main_right_bar.xml
+@@ -1,11 +1,34 @@
+ <?xml version="1.0" encoding="utf-8"?>
+-<LinearLayout android:gravity="center_horizontal" android:orientation="vertical" android:id="@id/right_bar" android:layout_width="140.0dip" android:layout_height="fill_parent" android:layout_marginTop="32.0px" android:layout_marginRight="16.0px" android:layout_marginBottom="32.0px" android:layout_alignParentRight="true"
++<LinearLayout android:gravity="center_horizontal" android:orientation="vertical" android:id="@id/right_bar" android:layout_width="88dp" android:layout_height="fill_parent" android:layout_marginTop="36dp" android:layout_marginRight="12dp" android:layout_marginBottom="12dp" android:layout_alignParentRight="true"
+   xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+-    <Space android:layout_width="wrap_content" android:layout_height="0.0dip" android:layout_weight="3.0" />
+-    <LinearLayout android:gravity="center_vertical" android:orientation="vertical" android:padding="6.0px" android:layout_width="wrap_content" android:layout_height="0.0dip" android:layout_weight="1.0">
+-        <com.fvision.camera.view.customview.IconView android:layout_gravity="center_vertical" android:id="@id/home" android:layout_width="wrap_content" android:layout_height="fill_parent" app:bg_nor="@mipmap/home_iv" />
++    <FrameLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
++        <LinearLayout android:id="@id/ll_playback_1" android:gravity="center" android:background="@drawable/live_control"
++            android:layout_gravity="center" android:orientation="vertical" android:layout_width="80dp" android:layout_height="76dp">
++            <ImageView android:src="@mipmap/playback" android:layout_width="32dp" android:layout_height="32dp" />
++            <TextView android:text="@string/playback_mode" android:textSize="15sp" android:textColor="@color/WHITE" android:fontFamily="sans-serif-medium"
++                android:layout_marginTop="4dp" android:layout_width="wrap_content" android:layout_height="wrap_content" />
++        </LinearLayout>
++    </FrameLayout>
++    <FrameLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
++        <LinearLayout android:id="@id/ll_setting_1" android:gravity="center" android:background="@drawable/live_control"
++            android:layout_gravity="center" android:orientation="vertical" android:layout_width="80dp" android:layout_height="76dp">
++            <ImageView android:src="@mipmap/setting" android:layout_width="32dp" android:layout_height="32dp" />
++            <TextView android:text="@string/setting" android:textSize="15sp" android:textColor="@color/WHITE" android:fontFamily="sans-serif-medium"
++                android:layout_marginTop="4dp" android:layout_width="wrap_content" android:layout_height="wrap_content" />
++        </LinearLayout>
++    </FrameLayout>
++    <FrameLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
++        <LinearLayout android:id="@id/ll_hotspot_1" android:gravity="center" android:background="@drawable/live_control"
++            android:layout_gravity="center" android:orientation="vertical" android:layout_width="80dp" android:layout_height="76dp">
++            <ImageView android:src="@mipmap/hotspot" android:layout_width="32dp" android:layout_height="32dp" />
++            <TextView android:text="@string/version" android:textSize="15sp" android:textColor="@color/WHITE" android:fontFamily="sans-serif-medium"
++                android:layout_marginTop="4dp" android:layout_width="wrap_content" android:layout_height="wrap_content" />
++        </LinearLayout>
++    </FrameLayout>
++    <LinearLayout android:gravity="center" android:orientation="vertical" android:paddingTop="4dp" android:paddingBottom="4dp" android:layout_width="wrap_content" android:layout_height="0.0dip" android:layout_weight="1.0">
++        <com.fvision.camera.view.customview.IconView android:layout_gravity="center" android:id="@id/home" app:icon_name="@string/live_float" android:layout_width="80dp" android:layout_height="76dp" app:bg_nor="@mipmap/home_iv" />
+     </LinearLayout>
+-    <LinearLayout android:gravity="center_vertical" android:orientation="vertical" android:padding="6.0px" android:layout_width="wrap_content" android:layout_height="0.0dip" android:layout_weight="1.0">
+-        <com.fvision.camera.view.customview.IconView android:layout_gravity="center_vertical" android:id="@id/iv_back" android:layout_width="wrap_content" android:layout_height="fill_parent" app:bg_nor="@mipmap/back_press" />
++    <LinearLayout android:gravity="center" android:orientation="vertical" android:paddingTop="4dp" android:paddingBottom="4dp" android:layout_width="wrap_content" android:layout_height="0.0dip" android:layout_weight="1.0">
++        <com.fvision.camera.view.customview.IconView android:layout_gravity="center" android:id="@id/iv_back" app:icon_name="@string/live_back" android:layout_width="80dp" android:layout_height="76dp" app:bg_nor="@mipmap/back_press" />
+     </LinearLayout>
+ </LinearLayout>
+--- a/res/layout/main_setting_layout.xml
++++ b/res/layout/main_setting_layout.xml
+@@ -1,23 +1,8 @@
+ <?xml version="1.0" encoding="utf-8"?>
+-<LinearLayout android:orientation="vertical" android:id="@id/left_menu" android:background="#33000000" android:visibility="gone" android:layout_width="160.0dip" android:layout_height="fill_parent"
+-  xmlns:android="http://schemas.android.com/apk/res/android">
+-    <LinearLayout android:orientation="vertical" android:id="@id/ll_playback_1" android:padding="@dimen/left_menu_padding" android:layout_width="fill_parent" android:layout_height="0.0dip" android:layout_weight="1.0">
+-        <com.fvision.camera.view.customview.ImageViewSquare android:layout_gravity="center_horizontal" android:background="@mipmap/playback" android:layout_width="fill_parent" android:layout_height="0.0dip" android:layout_weight="1.0" />
+-        <TextView android:textSize="@dimen/left_menu_text_size" android:textColor="@color/WHITE" android:gravity="center_horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="8.0dip" android:text="@string/playback_mode" />
+-    </LinearLayout>
+-    <View android:background="@color/BLACK" android:layout_width="fill_parent" android:layout_height="0.9dip" />
+-    <LinearLayout android:orientation="vertical" android:id="@id/ll_setting_1" android:padding="@dimen/left_menu_padding" android:layout_width="fill_parent" android:layout_height="0.0dip" android:layout_weight="1.0">
+-        <com.fvision.camera.view.customview.ImageViewSquare android:layout_gravity="center_horizontal" android:background="@mipmap/setting" android:layout_width="fill_parent" android:layout_height="0.0dip" android:layout_weight="1.0" />
+-        <TextView android:textSize="@dimen/left_menu_text_size" android:textColor="@color/WHITE" android:gravity="center_horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="8.0dip" android:text="@string/setting" />
+-    </LinearLayout>
+-    <View android:background="@color/BLACK" android:layout_width="fill_parent" android:layout_height="0.9dip" />
+-    <LinearLayout android:orientation="vertical" android:id="@id/ll_format_ft" android:padding="@dimen/left_menu_padding" android:layout_width="fill_parent" android:layout_height="0.0dip" android:layout_weight="1.0">
+-        <com.fvision.camera.view.customview.ImageViewSquare android:layout_gravity="center_horizontal" android:background="@mipmap/format_tf" android:layout_width="fill_parent" android:layout_height="0.0dip" android:layout_weight="1.0" />
+-        <TextView android:textSize="@dimen/left_menu_text_size" android:textColor="@color/WHITE" android:gravity="center_horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="8.0dip" android:text="@string/format_tf" android:singleLine="true" />
+-    </LinearLayout>
+-    <View android:background="@color/BLACK" android:visibility="visible" android:layout_width="fill_parent" android:layout_height="0.9dip" />
+-    <LinearLayout android:orientation="vertical" android:id="@id/ll_hotspot_1" android:padding="@dimen/left_menu_padding" android:visibility="visible" android:layout_width="fill_parent" android:layout_height="0.0dip" android:layout_weight="1.0">
+-        <com.fvision.camera.view.customview.ImageViewSquare android:layout_gravity="center_horizontal" android:background="@mipmap/hotspot" android:layout_width="fill_parent" android:layout_height="0.0dip" android:layout_weight="1.0" />
+-        <TextView android:textSize="@dimen/left_menu_text_size" android:textColor="@color/WHITE" android:gravity="center_horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="8.0dip" android:text="@string/version" />
++<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
++    android:id="@id/left_menu" android:visibility="gone" android:layout_width="0dp" android:layout_height="0dp">
++    <LinearLayout android:id="@id/ll_format_ft" android:layout_width="0dp" android:layout_height="0dp" />
++    <LinearLayout android:gravity="center" android:orientation="vertical" android:id="@id/ll_setting" android:paddingTop="4dp" android:paddingBottom="4dp" android:layout_width="wrap_content" android:layout_height="0.0dip" android:layout_weight="1.0">
++        <com.fvision.camera.view.customview.IconView android:layout_gravity="center" android:id="@id/iv_setting" app:icon_name="@string/live_menu" android:layout_width="80dp" android:layout_height="76dp" app:bg_nor="@mipmap/setting_press" />
+     </LinearLayout>
+ </LinearLayout>
+--- a/res/values-iw/strings.xml
++++ b/res/values-iw/strings.xml
+@@ -84,4 +84,6 @@
+     <string name="video_moved_to_lock">הווידאו הועבר לאזור הנעול!</string>
+     <string name="warning_title">אזהרה</string>
+     <string name="yes">כן.</string>
++    <string name="file_action_delete">@string/delete</string>
++    <string name="file_action_cancel">@string/cancel</string>
+ </resources>
+--- a/res/values-ja/strings.xml
++++ b/res/values-ja/strings.xml
+@@ -91,4 +91,6 @@
+     <string name="video_moved_to_lock">動画はロックエリアに移動しました。</string>
+     <string name="warning_title">警告</string>
+     <string name="yes">はい、</string>
++    <string name="file_action_delete">@string/delete</string>
++    <string name="file_action_cancel">@string/cancel</string>
+ </resources>
+--- a/res/values-ru/strings.xml
++++ b/res/values-ru/strings.xml
+@@ -83,4 +83,6 @@
+     <string name="video_moved_to_lock">видео переместилось в заблокированную область!</string>
+     <string name="warning_title">предупреждение</string>
+     <string name="yes">Да</string>
++    <string name="file_action_delete">@string/delete</string>
++    <string name="file_action_cancel">@string/cancel</string>
+ </resources>
+--- a/res/values-th/strings.xml
++++ b/res/values-th/strings.xml
+@@ -87,4 +87,6 @@
+     <string name="video_moved_to_lock">ล็อควีดีโอเรียบร้อย</string>
+     <string name="warning_title">แจ้งเตือน</string>
+     <string name="yes">ตกลง</string>
++    <string name="file_action_delete">@string/delete</string>
++    <string name="file_action_cancel">@string/cancel</string>
+ </resources>
+--- a/res/values-tr/strings.xml
++++ b/res/values-tr/strings.xml
+@@ -83,4 +83,6 @@
+     <string name="video_moved_to_lock">Video kilitli alana taşındı!</string>
+     <string name="warning_title">uyarı</string>
+     <string name="yes">Evet.</string>
++    <string name="file_action_delete">@string/delete</string>
++    <string name="file_action_cancel">@string/cancel</string>
+ </resources>
+--- a/res/values-vi-rVN/strings.xml
++++ b/res/values-vi-rVN/strings.xml
+@@ -83,4 +83,6 @@
+     <string name="video_moved_to_lock">Video đã được chuyển đến khu vực bị khóa.</string>
+     <string name="warning_title">cảnh báo</string>
+     <string name="yes">Phải.</string>
++    <string name="file_action_delete">@string/delete</string>
++    <string name="file_action_cancel">@string/cancel</string>
+ </resources>
+--- a/res/values-zh-rCN/strings.xml
++++ b/res/values-zh-rCN/strings.xml
+@@ -94,4 +94,6 @@
+     <string name="video_moved_to_lock">视频已移动到加锁区!</string>
+     <string name="warning_title">警告</string>
+     <string name="yes">是</string>
++    <string name="file_action_delete">@string/delete</string>
++    <string name="file_action_cancel">@string/cancel</string>
+ </resources>
+--- a/res/values-zh-rTW/strings.xml
++++ b/res/values-zh-rTW/strings.xml
+@@ -91,4 +91,6 @@
+     <string name="video_moved_to_lock">視頻已移動到加鎖區！</string>
+     <string name="warning_title">警告</string>
+     <string name="yes">是</string>
++    <string name="file_action_delete">@string/delete</string>
++    <string name="file_action_cancel">@string/cancel</string>
+ </resources>
+--- a/res/values/ids.xml
++++ b/res/values/ids.xml
+@@ -100,4 +100,7 @@
+     <item type="id" name="video_durtion" />
+     <item type="id" name="video_durtion_layout" />
+     <item type="id" name="video_time" />
++    <item type="id" name="download" />
++    <item type="id" name="rbSpeedUnitAuto" />
++    <item type="id" name="clip_lock" />
+ </resources>
+--- a/res/values/public.xml
++++ b/res/values/public.xml
+@@ -163,6 +163,8 @@
+     <public type="id" name="video_durtion" id="0x7f060065" />
+     <public type="id" name="video_durtion_layout" id="0x7f060066" />
+     <public type="id" name="video_time" id="0x7f060067" />
++    <public type="id" name="download" id="0x7f060068" />
++    <public type="id" name="rbSpeedUnitAuto" id="0x7f060069" />
+     <public type="layout" name="activity_debug" id="0x7f070000" />
+     <public type="layout" name="activity_main" id="0x7f070001" />
+     <public type="layout" name="activity_permissions" id="0x7f070002" />
+@@ -186,6 +188,7 @@
+     <public type="layout" name="main_right_bar" id="0x7f070014" />
+     <public type="layout" name="main_setting_layout" id="0x7f070015" />
+     <public type="layout" name="main_state_layout" id="0x7f070016" />
++    <public type="layout" name="file_options" id="0x7f070017" />
+     <public type="mipmap" name="back_press" id="0x7f080000" />
+     <public type="mipmap" name="backn_normal" id="0x7f080001" />
+     <public type="mipmap" name="backn_press" id="0x7f080002" />
+@@ -329,6 +332,9 @@
+     <public type="string" name="video_moved_to_lock" id="0x7f0a0063" />
+     <public type="string" name="warning_title" id="0x7f0a0064" />
+     <public type="string" name="yes" id="0x7f0a0065" />
++    <public type="string" name="download" id="0x7f0a0066" />
++    <public type="string" name="speed_unit_auto" id="0x7f0a0067" />
++    <public type="string" name="check_only" id="0x7f0a0068" />
+     <public type="style" name="AppTheme" id="0x7f0b0000" />
+     <public type="style" name="AppTheme.AppBarOverlay" id="0x7f0b0001" />
+     <public type="style" name="AppTheme.FullScreen" id="0x7f0b0002" />
+@@ -342,4 +348,15 @@
+     <public type="style" name="dialog" id="0x7f0b000a" />
+     <public type="xml" name="device_filter" id="0x7f0d0000" />
+     <public type="xml" name="file_paths" id="0x7f0d0001" />
++    <public type="drawable" name="row_unlock" id="0x7f050012" />
++    <public type="drawable" name="row_locked" id="0x7f050013" />
++    <public type="id" name="clip_lock" id="0x7f06006a" />
++    <public type="string" name="file_hint" id="0x7f0a0069" />
++    <public type="string" name="live_mic" id="0x7f0a006a" />
++    <public type="string" name="live_record" id="0x7f0a006b" />
++    <public type="string" name="live_lock" id="0x7f0a006c" />
++    <public type="string" name="live_photo" id="0x7f0a006d" />
++    <public type="string" name="live_menu" id="0x7f0a006e" />
++    <public type="string" name="live_float" id="0x7f0a006f" />
++    <public type="string" name="live_back" id="0x7f0a0070" />
+ </resources>
+--- a/res/values/strings.xml
++++ b/res/values/strings.xml
+@@ -1,105 +1,118 @@
+ <?xml version="1.0" encoding="utf-8"?>
+ <resources>
+-    <string name="android_version">Android version:</string>
+-    <string name="apk_zize">Apk size</string>
+-    <string name="app_name">Traffic safety guard</string>
+-    <string name="app_upgrade">App upgrade</string>
+-    <string name="app_version">Application version:</string>
+-    <string name="app_version_format">App version:%1$s</string>
+-    <string name="back">return</string>
+-    <string name="brand">brand</string>
++    <string name="android_version">"Android version: "</string>
++    <string name="apk_zize">APK size</string>
++    <string name="app_name">Traffic Safety Guard</string>
++    <string name="app_upgrade">App update</string>
++    <string name="app_version">"App version: "</string>
++    <string name="app_version_format">App version: %1$s</string>
++    <string name="back">Return</string>
++    <string name="brand">Brand</string>
+     <string name="btn_toggle_usb_protocol">Switch USB protocol</string>
+-    <string name="cancel">cancel</string>
+-    <string name="checkdevupdate">Check for new firmware version</string>
+-    <string name="checkupdate">Check for new version</string>
+-    <string name="close">close</string>
++    <string name="cancel">Cancel</string>
++    <string name="checkdevupdate">Check for firmware updates</string>
++    <string name="checkupdate">Check for app updates</string>
++    <string name="close">Close</string>
+     <string name="cmd">cmd</string>
+-    <string name="confirm">determine</string>
+-    <string name="confirm_delete_file">Are you sure to delete?</string>
+-    <string name="confirm_format_tfcard">Format TF card to improve recording efficiency?</string>
++    <string name="confirm">Confirm</string>
++    <string name="confirm_delete_file">Delete this file?</string>
++    <string name="confirm_format_tfcard">Format the TF card? This erases all files.</string>
+     <string name="current_log">current log:</string>
+-    <string name="day_format">MM.dd.kk.yyyy</string>
+-    <string name="delete">delete</string>
++    <string name="day_format">EEEE   ·   HH:00 – HH:59</string>
++    <string name="delete">Delete</string>
+     <string name="delete_fail">Deletion failed</string>
+-    <string name="dev_download_time_out">Timeout, please keep the network unblocked and try again!</string>
+-    <string name="dev_file_download_progress">Downloading upgrade files</string>
+-    <string name="dev_pakcage">Dev pakcage</string>
+-    <string name="dev_reset_content">The recorder is being upgraded. Please do not power off! The indicator flash indicates that the upgrade is in progress, and long light or slow flash indicates that the upgrade is successful</string>
+-    <string name="dev_upgrade_success">Upgrade succeeded!</string>
+-    <string name="dev_version">Dev version</string>
+-    <string name="developer_options">debug information</string>
+-    <string name="device_model">Equipment model:</string>
+-    <string name="device_version">Firmware version:</string>
+-    <string name="device_version_format">Firmware version:%1$s</string>
+-    <string name="dialog_format_title_prompt">notice</string>
++    <string name="dev_download_time_out">The download timed out. Check your connection and try again.</string>
++    <string name="dev_file_download_progress">Downloading update</string>
++    <string name="dev_pakcage">Firmware package</string>
++    <string name="dev_reset_content">The camera is updating. Keep it powered on until the light stays on or flashes slowly.</string>
++    <string name="dev_upgrade_success">Update complete.</string>
++    <string name="dev_version">Firmware version</string>
++    <string name="developer_options">Debug information</string>
++    <string name="device_model">"Device model: "</string>
++    <string name="device_version">"Firmware version: "</string>
++    <string name="device_version_format">Firmware version: %1$s</string>
++    <string name="dialog_format_title_prompt">Update status</string>
++    <string name="download">Download</string>
+     <string name="download_complete">Download complete</string>
+     <string name="download_fail">Download failed</string>
+-    <string name="downloading">Downloading%1$s</string>
+-    <string name="fast_back">Back off</string>
++    <string name="downloading">Downloading %1$s</string>
++    <string name="fast_back">Rewind</string>
+     <string name="fast_forward">Fast forward</string>
+-    <string name="float_windows_tips_content">Please open the suspended window permission of %s in the car machine settings</string>
++    <string name="float_windows_tips_content">Allow %s to display over other apps in Settings.</string>
+     <string name="format_tf">Format TF Card</string>
+-    <string name="format_tf_fail">Formatting failed, please try again</string>
+-    <string name="format_tf_sucess">Format succeeded</string>
+-    <string name="format_tf_tips">Formatting the TF card will empty all data (video, photos). Are you sure you want to do this?</string>
+-    <string name="get_install_package_permission_fail">Failed to get permission to install app</string>
++    <string name="format_tf_fail">Could not format the TF card. Try again.</string>
++    <string name="format_tf_sucess">TF card formatted.</string>
++    <string name="format_tf_tips">Formatting erases all videos and photos on the TF card. Continue?</string>
++    <string name="get_install_package_permission_fail">App updates</string>
+     <string name="go_log_file">Open log</string>
+-    <string name="has_no_tfcard">No TF Card detected</string>
+-    <string name="help">help</string>
+-    <string name="insert_device2">"N  t  t  t loading...  n please connect the recorder to 6pin_ USB2 port"</string>
+-    <string name="install_package_tips_content">Please open the permission to install unknown application in vehicle machine settings</string>
++    <string name="has_no_tfcard">No TF card detected</string>
++    <string name="help">Help</string>
++    <string name="insert_device2">Waiting for the dashcam. Check the 6-pin USB2 connection.</string>
++    <string name="install_package_tips_content">You can check for updates without allowing installs. To install an update, review the permission in Settings.</string>
+     <string name="last_info_cord">Last information record</string>
+-    <string name="lock_fail">Locking failed!</string>
+-    <string name="lock_success">Locking succeeded!</string>
+-    <string name="lock_video">protect</string>
++    <string name="lock_fail">Could not lock the recording.</string>
++    <string name="lock_success">Recording locked.</string>
++    <string name="lock_video">Locked</string>
+     <string name="minute_1">1 minute</string>
+     <string name="minute_2">2 minutes</string>
+     <string name="minute_3">3 minutes</string>
+-    <string name="model">model</string>
+-    <string name="network_connection_timeout">Network connection timeout</string>
+-    <string name="network_error">network error</string>
+-    <string name="no">no</string>
+-    <string name="no_connect_prompt1">"Tips:  n  N1, please check whether the USB cable interface is too loose  n  N2, please check whether the TF card is suitable for HD recorder (try to remove the TF card first)"</string>
+-    <string name="no_network">No network</string>
+-    <string name="no_stardar_recoder">The current recorder is not a standard version</string>
+-    <string name="no_update">No version update</string>
+-    <string name="notifycation">Prompt: the format of the current TF card is incorrect</string>
+-    <string name="ok">determine</string>
+-    <string name="open">open</string>
+-    <string name="open_float_windows_fail">Failed to open the suspended window</string>
+-    <string name="open_immediately">Open now</string>
+-    <string name="pgs_time">gps time</string>
+-    <string name="picture">Photo</string>
+-    <string name="playback_mode">playback</string>
++    <string name="model">Model</string>
++    <string name="network_connection_timeout">The connection timed out.</string>
++    <string name="network_error">Network error</string>
++    <string name="no">No</string>
++    <string name="no_connect_prompt1">Waiting for live video.</string>
++    <string name="no_network">No network connection</string>
++    <string name="no_stardar_recoder">Unsupported dashcam model</string>
++    <string name="no_update">You have the latest version.</string>
++    <string name="notifycation">The TF card format is not supported.</string>
++    <string name="ok">OK</string>
++    <string name="open">Open</string>
++    <string name="open_float_windows_fail">Display over other apps</string>
++    <string name="open_immediately">Settings</string>
++    <string name="pgs_time">GPS time</string>
++    <string name="picture">Photos</string>
++    <string name="playback_mode">Playback</string>
+     <string name="pre">pre</string>
+     <string name="pre_path">Pre path</string>
+-    <string name="quit">sign out</string>
+-    <string name="record_video">videotape</string>
++    <string name="quit">Exit</string>
++    <string name="record_video">Videos</string>
+     <string name="request_granted">Request granted</string>
+     <string name="request_refused">Request denied</string>
+-    <string name="screen_info">screen_info</string>
+-    <string name="screen_info_hight">hight</string>
+-    <string name="screen_info_width">width</string>
+-    <string name="sdcard_prompt">SD card not available, please insert SD card</string>
+-    <string name="send_onfail">fail in send</string>
++    <string name="screen_info">Display information</string>
++    <string name="screen_info_hight">Height</string>
++    <string name="screen_info_width">Width</string>
++    <string name="sdcard_prompt">No SD card available. Insert a card and try again.</string>
++    <string name="send_onfail">Could not send command.</string>
+     <string name="send_success">Sent successfully</string>
+-    <string name="setting">set up</string>
+-    <string name="settings">set up</string>
+-    <string name="snapshot_voice">Photo prompt sound</string>
++    <string name="setting">Settings</string>
++    <string name="settings">Settings</string>
++    <string name="snapshot_voice">Camera shutter sound</string>
+     <string name="speed_unit">Speed unit</string>
+     <string name="speed_unit_km">km/h</string>
+-    <string name="speed_unit_mi">mi/h</string>
+-    <string name="string_help_text">"The current app lacks the necessary permissions N  n please click  settings  - \" permissions  - to open the required permissions N  n click the back button twice to return."</string>
++    <string name="speed_unit_mi">mph</string>
++    <string name="speed_unit_auto">Auto (%1$s)</string>
++    <string name="string_help_text">Open Settings and grant the required app permissions. Press Back twice to return.</string>
+     <string name="support_device">Support device:</string>
+-    <string name="take_snapshot_fail">Photo taking failed</string>
+-    <string name="take_snapshot_sucess">Photo taken successfully</string>
++    <string name="take_snapshot_fail">Could not take photo.</string>
++    <string name="take_snapshot_sucess">Photo saved.</string>
+     <string name="test_version">Test version</string>
+-    <string name="tf_pushed_out">TF has been pulled out</string>
+-    <string name="undetected_device">Dash cam not detected!</string>
++    <string name="tf_pushed_out">TF card removed.</string>
++    <string name="undetected_device">Dashcam not detected.</string>
+     <string name="upgrade_pint">1. Add electronic dog 2. Add Adas</string>
+-    <string name="version">edition</string>
++    <string name="version">Update</string>
+     <string name="video_duration">Recording duration</string>
+-    <string name="video_moved_to_lock">The video has been moved to the locked area!</string>
+-    <string name="warning_title">warning</string>
+-    <string name="yes">yes</string>
++    <string name="video_moved_to_lock">Recording moved to Locked.</string>
++    <string name="warning_title">Warning</string>
++    <string name="yes">Yes</string>
++    <string name="file_action_delete">Delete</string>
++    <string name="file_action_cancel">Cancel</string>
++    <string name="check_only">Check only</string>
++    <string name="file_hint">Touch and hold for options</string>
++    <string name="live_mic">Mic</string>
++    <string name="live_record">Record</string>
++    <string name="live_lock">Lock</string>
++    <string name="live_photo">Photo</string>
++    <string name="live_menu">Menu</string>
++    <string name="live_float">PiP</string>
++    <string name="live_back">Back</string>
+ </resources>
+--- a/smali/com/fvision/camera/App.smali
++++ b/smali/com/fvision/camera/App.smali
+@@ -232,7 +232,25 @@
+     .line 73
+     invoke-virtual {v0}, Ljava/io/File;->mkdirs()Z
+ 
++    .line 76
+     :cond_1
++    new-instance v0, Ljava/io/File;
++
++    sget-object v1, Lcom/fvision/camera/App;->VIDEO_PATH:Ljava/lang/String;
++
++    invoke-direct {v0, v1}, Ljava/io/File;-><init>(Ljava/lang/String;)V
++
++    .line 77
++    invoke-virtual {v0}, Ljava/io/File;->exists()Z
++
++    move-result v1
++
++    if-nez v1, :cond_2
++
++    .line 78
++    invoke-virtual {v0}, Ljava/io/File;->mkdirs()Z
++
++    :cond_2
+     return-void
+ .end method
+ 
+--- a/smali/com/fvision/camera/R$id.smali
++++ b/smali/com/fvision/camera/R$id.smali
+@@ -222,6 +222,8 @@
+ 
+ .field public static final video_time:I = 0x7f060067
+ 
++.field public static final download:I = 0x7f060068
++
+ 
+ # direct methods
+ .method private constructor <init>()V
+--- a/smali/com/fvision/camera/appupgrade/UpgradeManager$5.smali
++++ b/smali/com/fvision/camera/appupgrade/UpgradeManager$5.smali
+@@ -40,6 +40,9 @@
+ 
+     const-string v0, "\u6700\u65b0\u7248\u672c"
+ 
++    if-nez p2, :have_message
++    const-string p2, "Could not check for updates."
++    :have_message
+     .line 405
+     invoke-virtual {p2, v0}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
+ 
+@@ -58,7 +61,11 @@
+ 
+     if-nez v0, :cond_0
+ 
+-    const-string p2, "It\'s thelatest version"
++    invoke-static {}, Lcom/fvision/camera/appupgrade/UpgradeManager;->access$200()Landroid/content/Context;
++    move-result-object p2
++    const v0, 0x7f0a003e
++    invoke-virtual {p2, v0}, Landroid/content/Context;->getString(I)Ljava/lang/String;
++    move-result-object p2
+ 
+     :cond_0
+     const/16 v0, 0xf
+--- a/smali/com/fvision/camera/manager/VideoDownloadManager.smali
++++ b/smali/com/fvision/camera/manager/VideoDownloadManager.smali
+@@ -42,6 +42,14 @@
+ 
+ 
+ # direct methods
++.method public static exportRecording(Landroid/content/Context;Ljava/lang/String;I)V
++    .locals 0
++
++    invoke-static {p0, p1, p2}, Lcom/fvision/camera/export/DashcamExport;->start(Landroid/content/Context;Ljava/lang/String;I)V
++
++    return-void
++.end method
++
+ .method public constructor <init>()V
+     .locals 3
+ 
+--- a/smali/com/fvision/camera/ui/MainActivity.smali
++++ b/smali/com/fvision/camera/ui/MainActivity.smali
+@@ -1179,6 +1179,14 @@
+ 
+     :goto_1
+     invoke-virtual {v1, v3}, Landroid/view/View;->setVisibility(I)V
++
++    invoke-virtual {v0}, Lcom/fvision/camera/bean/CameraStateBean;->isCam_mute_state()Z
++    move-result v1
++    invoke-virtual {p0}, Lcom/fvision/camera/ui/MainActivity;->getWindow()Landroid/view/Window;
++    move-result-object v3
++    invoke-virtual {v3}, Landroid/view/Window;->getDecorView()Landroid/view/View;
++    move-result-object v3
++    invoke-static {v3, v2, v1}, Lcom/fvision/camera/export/LiveStatus;->buttons(Landroid/view/View;ZZ)V
+ 
+     .line 485
+     invoke-virtual {v0}, Lcom/fvision/camera/bean/CameraStateBean;->isCam_rec_state()Z
+@@ -3373,6 +3381,8 @@
+     .line 358
+     invoke-direct {p0}, Lcom/fvision/camera/ui/MainActivity;->bindAdasService()V
+ 
++    invoke-static {p0}, Lcom/fvision/camera/export/DashcamExport;->onLiveResume(Landroid/app/Activity;)V
++
+     return-void
+ .end method
+ 
+--- a/smali/com/fvision/camera/utils/SharedPreferencesUtil.smali
++++ b/smali/com/fvision/camera/utils/SharedPreferencesUtil.smali
+@@ -210,33 +210,11 @@
+ .end method
+ 
+ .method public static getSpeedUnit(Landroid/content/Context;)Ljava/lang/String;
+-    .locals 2
+-
+-    .line 136
+-    invoke-static {p0}, Lcom/fvision/camera/utils/Utils;->isZh(Landroid/content/Context;)Z
+-
+-    move-result v0
+-
+-    if-eqz v0, :cond_0
+-
+-    const-string v0, "km/h"
+-
+-    goto :goto_0
+-
+-    :cond_0
+-    const-string v0, "mi/h"
+-
+-    :goto_0
+-    const-string v1, "speed_unit"
+-
+-    .line 141
+-    invoke-static {p0, v1, v0}, Lcom/fvision/camera/utils/SharedPreferencesUtil;->getData(Landroid/content/Context;Ljava/lang/String;Ljava/lang/Object;)Ljava/lang/Object;
+-
+-    move-result-object p0
+-
+-    check-cast p0, Ljava/lang/String;
+-
+-    return-object p0
++    .locals 1
++
++    invoke-static {p0}, Lcom/fvision/camera/export/SpeedUnits;->resolve(Landroid/content/Context;)Ljava/lang/String;
++    move-result-object v0
++    return-object v0
+ .end method
+ 
+ .method public static getUsbPath(Landroid/content/Context;)Ljava/lang/String;
+--- a/smali/com/fvision/camera/view/activity/PlaybackActivity.smali
++++ b/smali/com/fvision/camera/view/activity/PlaybackActivity.smali
+@@ -562,35 +562,7 @@
+     .line 358
+     invoke-virtual {p0}, Lcom/fvision/camera/view/activity/PlaybackActivity;->loadFile()[B
+ 
+-    .line 359
+-    iget-object p2, p0, Lcom/fvision/camera/view/activity/PlaybackActivity;->fragment_normal:Lcom/fvision/camera/view/fragment/VideoListFragment;
+-
+-    iget-object p3, p1, Lcom/fvision/camera/bean/FileBeans;->fileName:Ljava/lang/String;
+-
+-    invoke-virtual {p2, p3}, Lcom/fvision/camera/view/fragment/VideoListFragment;->delItem(Ljava/lang/String;)V
+-
+-    .line 360
+-    iget-object p2, p1, Lcom/fvision/camera/bean/FileBeans;->fileName:Ljava/lang/String;
+-
+-    const-string p3, "MOV"
+-
+-    const-string v0, "LOK"
+-
+-    invoke-virtual {p2, p3, v0}, Ljava/lang/String;->replace(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Ljava/lang/String;
+-
+-    move-result-object p2
+-
+-    iput-object p2, p1, Lcom/fvision/camera/bean/FileBeans;->fileName:Ljava/lang/String;
+-
+-    const/4 p2, 0x2
+-
+-    .line 361
+-    iput p2, p1, Lcom/fvision/camera/bean/FileBeans;->fileType:I
+-
+-    .line 362
+-    iget-object p2, p0, Lcom/fvision/camera/view/activity/PlaybackActivity;->fragment_lock:Lcom/fvision/camera/view/fragment/VideoListFragment;
+-
+-    invoke-virtual {p2, p1}, Lcom/fvision/camera/view/fragment/VideoListFragment;->addItem(Lcom/fvision/camera/bean/FileBeans;)V
++    invoke-virtual {p0, p1}, Lcom/fvision/camera/view/activity/PlaybackActivity;->moveToLocked(Lcom/fvision/camera/bean/FileBeans;)V
+ 
+     :cond_2
+     :goto_0
+@@ -796,6 +768,8 @@
+ .method protected onDestroy()V
+     .locals 0
+ 
++    invoke-static {p0}, Lcom/fvision/camera/export/DashcamExport;->detach(Landroid/app/Activity;)V
++
+     .line 145
+     invoke-super {p0}, Lcom/fvision/camera/base/BaseActivity;->onDestroy()V
+ 
+@@ -1010,3 +984,39 @@
+     :cond_0
+     return-void
+ .end method
++
++.method public moveToLocked(Lcom/fvision/camera/bean/FileBeans;)V
++    .locals 3
++
++    .line 359
++    iget-object v1, p0, Lcom/fvision/camera/view/activity/PlaybackActivity;->fragment_normal:Lcom/fvision/camera/view/fragment/VideoListFragment;
++
++    iget-object v2, p1, Lcom/fvision/camera/bean/FileBeans;->fileName:Ljava/lang/String;
++
++    invoke-virtual {v1, v2}, Lcom/fvision/camera/view/fragment/VideoListFragment;->delItem(Ljava/lang/String;)V
++
++    .line 360
++    iget-object v1, p1, Lcom/fvision/camera/bean/FileBeans;->fileName:Ljava/lang/String;
++
++    const-string v2, "MOV"
++
++    const-string v0, "LOK"
++
++    invoke-virtual {v1, v2, v0}, Ljava/lang/String;->replace(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Ljava/lang/String;
++
++    move-result-object v1
++
++    iput-object v1, p1, Lcom/fvision/camera/bean/FileBeans;->fileName:Ljava/lang/String;
++
++    const/4 v1, 0x2
++
++    .line 361
++    iput v1, p1, Lcom/fvision/camera/bean/FileBeans;->fileType:I
++
++    .line 362
++    iget-object v1, p0, Lcom/fvision/camera/view/activity/PlaybackActivity;->fragment_lock:Lcom/fvision/camera/view/fragment/VideoListFragment;
++
++    invoke-virtual {v1, p1}, Lcom/fvision/camera/view/fragment/VideoListFragment;->addItem(Lcom/fvision/camera/bean/FileBeans;)V
++
++    return-void
++.end method
+--- a/smali/com/fvision/camera/view/adapter/HeaderListAdapter.smali
++++ b/smali/com/fvision/camera/view/adapter/HeaderListAdapter.smali
+@@ -162,9 +162,17 @@
+ 
+     move-result-object p1
+ 
+-    iget p1, p1, Lcom/fvision/camera/bean/FileBeans;->hour:I
+-
+-    int-to-long v0, p1
++    iget v0, p1, Lcom/fvision/camera/bean/FileBeans;->year:I
++    mul-int/lit8 v0, v0, 0x10
++    iget v1, p1, Lcom/fvision/camera/bean/FileBeans;->month:I
++    add-int/2addr v0, v1
++    mul-int/lit8 v0, v0, 0x20
++    iget v1, p1, Lcom/fvision/camera/bean/FileBeans;->day:I
++    add-int/2addr v0, v1
++    mul-int/lit8 v0, v0, 0x20
++    iget v1, p1, Lcom/fvision/camera/bean/FileBeans;->hour:I
++    add-int/2addr v0, v1
++    int-to-long v0, v0
+ 
+     return-wide v0
+ .end method
+@@ -257,7 +265,7 @@
+ 
+     move-result-object p1
+ 
+-    invoke-static {v0, v1, p1}, Lcom/fvision/camera/utils/CameraStateUtil;->longToString(JLjava/lang/String;)Ljava/lang/String;
++    invoke-static {v0, v1, p1}, Lcom/fvision/camera/export/LiveStatus;->heading(JLjava/lang/String;)Ljava/lang/String;
+ 
+     move-result-object p1
+ 
+@@ -401,11 +409,15 @@
+ 
+     iget-wide v2, p1, Lcom/fvision/camera/bean/FileBeans;->dayTime:J
+ 
++    const-string p3, "MMM d, yyyy     HH:mm:ss"
+     invoke-static {v2, v3, p3}, Lcom/fvision/camera/utils/CameraStateUtil;->longToString(JLjava/lang/String;)Ljava/lang/String;
+ 
+     move-result-object p3
+ 
+     invoke-virtual {v1, p3}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
++
++    iget-object v1, p0, Lcom/fvision/camera/view/adapter/HeaderListAdapter;->mContext:Landroid/content/Context;
++    invoke-static {v0, v1, p1}, Lcom/fvision/camera/export/ClipLock;->bind(Landroid/view/View;Landroid/content/Context;Lcom/fvision/camera/bean/FileBeans;)V
+ 
+     .line 67
+     iget-object p2, p2, Lcom/fvision/camera/view/adapter/HeaderListAdapter$ViewHolder;->filename:Landroid/widget/TextView;
+--- a/smali/com/fvision/camera/view/customview/DialogSetting.smali
++++ b/smali/com/fvision/camera/view/customview/DialogSetting.smali
+@@ -46,11 +46,13 @@
+ .end method
+ 
+ .method public constructor <init>(Landroid/content/Context;I)V
+-    .locals 3
++    .locals 4
+ 
+     .line 52
+     invoke-direct {p0, p1, p2}, Landroid/app/Dialog;-><init>(Landroid/content/Context;I)V
+ 
++    move-object v3, p1
++
+     const-string p2, "DialogSetting"
+ 
+     .line 27
+@@ -148,6 +150,7 @@
+ 
+     .line 61
+     invoke-direct {p0}, Lcom/fvision/camera/view/customview/DialogSetting;->init()V
++    invoke-static {p0, v3}, Lcom/fvision/camera/export/CameraPanel;->setup(Landroid/app/Dialog;Landroid/content/Context;)V
+ 
+     return-void
+ .end method
+@@ -301,94 +304,16 @@
+ 
+     invoke-virtual {v0, v3}, Landroid/widget/RadioGroup;->setOnCheckedChangeListener(Landroid/widget/RadioGroup$OnCheckedChangeListener;)V
+ 
+-    .line 107
+-    invoke-virtual {p0}, Lcom/fvision/camera/view/customview/DialogSetting;->getContext()Landroid/content/Context;
+-
+-    move-result-object v0
+-
+-    invoke-static {v0}, Lcom/fvision/camera/utils/SharedPreferencesUtil;->getSpeedUnit(Landroid/content/Context;)Ljava/lang/String;
+-
+-    move-result-object v0
+-
+-    const/4 v3, -0x1
+-
+-    .line 108
+-    invoke-virtual {v0}, Ljava/lang/String;->hashCode()I
+-
+-    move-result v4
+-
+-    const v5, 0x3242fb
+-
+-    if-eq v4, v5, :cond_5
+-
+-    const v1, 0x331cb5
+-
+-    if-eq v4, v1, :cond_4
+-
+-    goto :goto_1
+-
+-    :cond_4
+-    const-string v1, "mi/h"
+-
+-    invoke-virtual {v0, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+-
+-    move-result v0
+-
+-    if-eqz v0, :cond_6
+-
+-    const/4 v1, 0x1
+-
+-    goto :goto_2
+-
+-    :cond_5
+-    const-string v4, "km/h"
+-
+-    invoke-virtual {v0, v4}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+-
+-    move-result v0
+-
+-    if-eqz v0, :cond_6
+-
+-    goto :goto_2
+-
+-    :cond_6
+-    :goto_1
+-    const/4 v1, -0x1
+-
+-    :goto_2
+-    if-eqz v1, :cond_8
+-
+-    if-eq v1, v2, :cond_7
+-
+-    goto :goto_3
+-
+-    .line 113
+-    :cond_7
++    return-void
++.end method
++
++.method protected onStart()V
++    .locals 1
++
++    invoke-super {p0}, Landroid/app/Dialog;->onStart()V
++
+     iget-object v0, p0, Lcom/fvision/camera/view/customview/DialogSetting;->speedUnitOsd:Landroid/widget/RadioGroup;
+-
+-    const v1, 0x7f060050
+-
+-    invoke-virtual {v0, v1}, Landroid/widget/RadioGroup;->check(I)V
+-
+-    goto :goto_3
+-
+-    .line 110
+-    :cond_8
+-    iget-object v0, p0, Lcom/fvision/camera/view/customview/DialogSetting;->speedUnitOsd:Landroid/widget/RadioGroup;
+-
+-    const v1, 0x7f06004f
+-
+-    invoke-virtual {v0, v1}, Landroid/widget/RadioGroup;->check(I)V
+-
+-    .line 117
+-    :goto_3
+-    iget-object v0, p0, Lcom/fvision/camera/view/customview/DialogSetting;->speedUnitOsd:Landroid/widget/RadioGroup;
+-
+-    new-instance v1, Lcom/fvision/camera/view/customview/DialogSetting$2;
+-
+-    invoke-direct {v1, p0}, Lcom/fvision/camera/view/customview/DialogSetting$2;-><init>(Lcom/fvision/camera/view/customview/DialogSetting;)V
+-
+-    invoke-virtual {v0, v1}, Landroid/widget/RadioGroup;->setOnCheckedChangeListener(Landroid/widget/RadioGroup$OnCheckedChangeListener;)V
++    invoke-static {v0}, Lcom/fvision/camera/export/SpeedUnits;->bind(Landroid/widget/RadioGroup;)V
+ 
+     return-void
+ .end method
+--- a/smali/com/fvision/camera/view/customview/FormatTfDialog.smali
++++ b/smali/com/fvision/camera/view/customview/FormatTfDialog.smali
+@@ -169,7 +169,7 @@
+     .line 38
+     iget-object v0, p0, Lcom/fvision/camera/view/customview/FormatTfDialog;->dialogOk:Landroid/widget/Button;
+ 
+-    const v1, 0x7f0a0040
++    const v1, 0x7f0a0026
+ 
+     invoke-virtual {v0, v1}, Landroid/widget/Button;->setText(I)V
+ 
+--- a/smali/com/fvision/camera/view/customview/IconView.smali
++++ b/smali/com/fvision/camera/view/customview/IconView.smali
+@@ -447,7 +447,7 @@
+     .line 119
+     iget-object p1, p0, Lcom/fvision/camera/view/customview/IconView;->text:Landroid/widget/TextView;
+ 
+-    const/16 v0, 0x8
++    const/4 v0, 0x0
+ 
+     invoke-virtual {p1, v0}, Landroid/widget/TextView;->setVisibility(I)V
+ 
+@@ -470,7 +470,7 @@
+     .line 113
+     iget-object p1, p0, Lcom/fvision/camera/view/customview/IconView;->text:Landroid/widget/TextView;
+ 
+-    const/16 v0, 0x8
++    const/4 v0, 0x0
+ 
+     invoke-virtual {p1, v0}, Landroid/widget/TextView;->setVisibility(I)V
+ 
+--- a/smali/com/fvision/camera/view/customview/InstallPackagesPermissionDialog.smali
++++ b/smali/com/fvision/camera/view/customview/InstallPackagesPermissionDialog.smali
+@@ -168,6 +168,8 @@
+ 
+     .line 39
+     iget-object v0, p0, Lcom/fvision/camera/view/customview/InstallPackagesPermissionDialog;->dialogCancel:Landroid/widget/Button;
++    const v1, 0x7f0a0068
++    invoke-virtual {v0, v1}, Landroid/widget/Button;->setText(I)V
+ 
+     new-instance v1, Lcom/fvision/camera/view/customview/InstallPackagesPermissionDialog$1;
+ 
+--- a/smali/com/fvision/camera/view/customview/MyDialog$2.smali
++++ b/smali/com/fvision/camera/view/customview/MyDialog$2.smali
+@@ -38,11 +38,6 @@
+ .method public onClick(Landroid/view/View;)V
+     .locals 1
+ 
+-    .line 52
+-    iget-object v0, p0, Lcom/fvision/camera/view/customview/MyDialog$2;->this$0:Lcom/fvision/camera/view/customview/MyDialog;
+-
+-    invoke-virtual {v0}, Lcom/fvision/camera/view/customview/MyDialog;->dismiss()V
+-
+     .line 53
+     iget-object v0, p0, Lcom/fvision/camera/view/customview/MyDialog$2;->this$0:Lcom/fvision/camera/view/customview/MyDialog;
+ 
+@@ -59,8 +54,13 @@
+ 
+     move-result-object v0
+ 
+-    invoke-interface {v0, p1}, Lcom/fvision/camera/view/customview/MyDialog$OnFloatWindonsClickLinteners;->onOk(Landroid/view/View;)V
++    invoke-static {p1, v0}, Lcom/fvision/camera/export/CameraPanel;->confirmDelete(Landroid/view/View;Lcom/fvision/camera/view/customview/MyDialog$OnFloatWindonsClickLinteners;)V
+ 
+     :cond_0
++    .line 52
++    iget-object v0, p0, Lcom/fvision/camera/view/customview/MyDialog$2;->this$0:Lcom/fvision/camera/view/customview/MyDialog;
++
++    invoke-virtual {v0}, Lcom/fvision/camera/view/customview/MyDialog;->dismiss()V
++
+     return-void
+ .end method
+--- a/smali/com/fvision/camera/view/customview/MyDialog$OnFloatWindonsClickLinteners.smali
++++ b/smali/com/fvision/camera/view/customview/MyDialog$OnFloatWindonsClickLinteners.smali
+@@ -18,5 +18,8 @@
+ .method public abstract onCancel(Landroid/view/View;)V
+ .end method
+ 
++.method public abstract onDownload(Landroid/view/View;)V
++.end method
++
+ .method public abstract onOk(Landroid/view/View;)V
+ .end method
+--- a/smali/com/fvision/camera/view/customview/MyDialog.smali
++++ b/smali/com/fvision/camera/view/customview/MyDialog.smali
+@@ -16,6 +16,8 @@
+ 
+ .field private dialogCancel:Landroid/widget/Button;
+ 
++.field private dialogDownload:Landroid/widget/Button;
++
+ .field private dialogOk:Landroid/widget/Button;
+ 
+ .field inflater:Landroid/view/LayoutInflater;
+@@ -50,6 +52,9 @@
+     iput-object v0, p0, Lcom/fvision/camera/view/customview/MyDialog;->dialogCancel:Landroid/widget/Button;
+ 
+     .line 15
++    iput-object v0, p0, Lcom/fvision/camera/view/customview/MyDialog;->dialogDownload:Landroid/widget/Button;
++
++    .line 16
+     iput-object v0, p0, Lcom/fvision/camera/view/customview/MyDialog;->dialogOk:Landroid/widget/Button;
+ 
+     .line 17
+@@ -65,7 +70,7 @@
+ 
+     iput-object p1, p0, Lcom/fvision/camera/view/customview/MyDialog;->inflater:Landroid/view/LayoutInflater;
+ 
+-    const v1, 0x7f07000c
++    const v1, 0x7f070017
+ 
+     .line 24
+     invoke-virtual {p1, v1, v0}, Landroid/view/LayoutInflater;->inflate(ILandroid/view/ViewGroup;)Landroid/view/View;
+@@ -142,6 +147,19 @@
+     .line 34
+     iget-object v0, p0, Lcom/fvision/camera/view/customview/MyDialog;->view:Landroid/view/View;
+ 
++    const v1, 0x7f060068
++
++    invoke-virtual {v0, v1}, Landroid/view/View;->findViewById(I)Landroid/view/View;
++
++    move-result-object v0
++
++    check-cast v0, Landroid/widget/Button;
++
++    iput-object v0, p0, Lcom/fvision/camera/view/customview/MyDialog;->dialogDownload:Landroid/widget/Button;
++
++    .line 35
++    iget-object v0, p0, Lcom/fvision/camera/view/customview/MyDialog;->view:Landroid/view/View;
++
+     const v1, 0x7f060048
+ 
+     invoke-virtual {v0, v1}, Landroid/view/View;->findViewById(I)Landroid/view/View;
+@@ -159,13 +177,6 @@
+ 
+     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setText(I)V
+ 
+-    .line 38
+-    iget-object v0, p0, Lcom/fvision/camera/view/customview/MyDialog;->dialogOk:Landroid/widget/Button;
+-
+-    const v1, 0x7f0a0040
+-
+-    invoke-virtual {v0, v1}, Landroid/widget/Button;->setText(I)V
+-
+     .line 39
+     iget-object v0, p0, Lcom/fvision/camera/view/customview/MyDialog;->dialogCancel:Landroid/widget/Button;
+ 
+@@ -176,6 +187,15 @@
+     invoke-virtual {v0, v1}, Landroid/widget/Button;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+ 
+     .line 49
++    iget-object v0, p0, Lcom/fvision/camera/view/customview/MyDialog;->dialogDownload:Landroid/widget/Button;
++
++    new-instance v1, Lcom/fvision/camera/view/customview/MyDialog$3;
++
++    invoke-direct {v1, p0}, Lcom/fvision/camera/view/customview/MyDialog$3;-><init>(Lcom/fvision/camera/view/customview/MyDialog;)V
++
++    invoke-virtual {v0, v1}, Landroid/widget/Button;->setOnClickListener(Landroid/view/View$OnClickListener;)V
++
++    .line 59
+     iget-object v0, p0, Lcom/fvision/camera/view/customview/MyDialog;->dialogOk:Landroid/widget/Button;
+ 
+     new-instance v1, Lcom/fvision/camera/view/customview/MyDialog$2;
+@@ -233,6 +253,20 @@
+     return-void
+ .end method
+ 
++.method public setDownloadVisible(Z)V
++    .locals 2
++
++    iget-object v0, p0, Lcom/fvision/camera/view/customview/MyDialog;->dialogDownload:Landroid/widget/Button;
++    const/4 v1, 0x0
++    if-nez p1, :set_visibility
++    const/16 v1, 0x8
++
++    :set_visibility
++    invoke-virtual {v0, v1}, Landroid/widget/Button;->setVisibility(I)V
++
++    return-void
++.end method
++
+ .method public setOnFloatWindonsClickLinteners(Lcom/fvision/camera/view/customview/MyDialog$OnFloatWindonsClickLinteners;)V
+     .locals 0
+ 
+--- a/smali/com/fvision/camera/view/fragment/VideoListFragment$3.smali
++++ b/smali/com/fvision/camera/view/fragment/VideoListFragment$3.smali
+@@ -41,6 +41,32 @@
+     return-void
+ .end method
+ 
++.method public onDownload(Landroid/view/View;)V
++    .locals 5
++
++    iget-object v0, p0, Lcom/fvision/camera/view/fragment/VideoListFragment$3;->this$0:Lcom/fvision/camera/view/fragment/VideoListFragment;
++    invoke-static {v0}, Lcom/fvision/camera/view/fragment/VideoListFragment;->access$100(Lcom/fvision/camera/view/fragment/VideoListFragment;)Lcom/fvision/camera/bean/FileBeans;
++    move-result-object v1
++    if-eqz v1, :done
++
++    iget v2, v1, Lcom/fvision/camera/bean/FileBeans;->fileType:I
++    if-eqz v2, :video
++    const/4 v3, 0x2
++    if-ne v2, v3, :done
++
++    :video
++    invoke-virtual {v0}, Lcom/fvision/camera/view/fragment/VideoListFragment;->getActivity()Landroid/app/Activity;
++    move-result-object v2
++    if-eqz v2, :done
++
++    iget-object v3, v1, Lcom/fvision/camera/bean/FileBeans;->fileName:Ljava/lang/String;
++    iget v4, v1, Lcom/fvision/camera/bean/FileBeans;->fileIndex:I
++    invoke-static {v2, v3, v4}, Lcom/fvision/camera/manager/VideoDownloadManager;->exportRecording(Landroid/content/Context;Ljava/lang/String;I)V
++
++    :done
++    return-void
++.end method
++
+ .method public onOk(Landroid/view/View;)V
+     .locals 1
+ 
+--- a/smali/com/fvision/camera/view/fragment/VideoListFragment.smali
++++ b/smali/com/fvision/camera/view/fragment/VideoListFragment.smali
+@@ -1493,7 +1493,7 @@
+ .end method
+ 
+ .method public showDeleteFile()V
+-    .locals 2
++    .locals 3
+ 
+     .line 398
+     iget-object v0, p0, Lcom/fvision/camera/view/fragment/VideoListFragment;->myDialog:Lcom/fvision/camera/view/customview/MyDialog;
+@@ -1511,17 +1511,13 @@
+ 
+     iput-object v0, p0, Lcom/fvision/camera/view/fragment/VideoListFragment;->myDialog:Lcom/fvision/camera/view/customview/MyDialog;
+ 
+-    const v1, 0x7f0a0064
++    const-string v1, "File options"
+ 
+     .line 400
+-    invoke-virtual {v0, v1}, Lcom/fvision/camera/view/customview/MyDialog;->setTitle(I)V
++    invoke-virtual {v0, v1}, Lcom/fvision/camera/view/customview/MyDialog;->setTitle(Ljava/lang/String;)V
+ 
+     .line 401
+     iget-object v0, p0, Lcom/fvision/camera/view/fragment/VideoListFragment;->myDialog:Lcom/fvision/camera/view/customview/MyDialog;
+-
+-    const v1, 0x7f0a000f
+-
+-    invoke-virtual {v0, v1}, Lcom/fvision/camera/view/customview/MyDialog;->setContent(I)V
+ 
+     .line 402
+     iget-object v0, p0, Lcom/fvision/camera/view/fragment/VideoListFragment;->myDialog:Lcom/fvision/camera/view/customview/MyDialog;
+@@ -1536,7 +1532,26 @@
+     :cond_0
+     iget-object v0, p0, Lcom/fvision/camera/view/fragment/VideoListFragment;->myDialog:Lcom/fvision/camera/view/customview/MyDialog;
+ 
++    invoke-static {p0}, Lcom/fvision/camera/view/fragment/VideoListFragment;->access$100(Lcom/fvision/camera/view/fragment/VideoListFragment;)Lcom/fvision/camera/bean/FileBeans;
++    move-result-object v1
++    if-eqz v1, :no_selection
++    iget-object v2, v1, Lcom/fvision/camera/bean/FileBeans;->fileName:Ljava/lang/String;
++    invoke-virtual {v0, v2}, Lcom/fvision/camera/view/customview/MyDialog;->setContent(Ljava/lang/String;)V
++    iget v1, v1, Lcom/fvision/camera/bean/FileBeans;->fileType:I
++    if-eqz v1, :show_download
++    const/4 v2, 0x2
++    if-eq v1, v2, :show_download
++
++    :hide_download
++    const/4 v1, 0x0
++    goto :set_download
++    :show_download
++    const/4 v1, 0x1
++    :set_download
++    invoke-virtual {v0, v1}, Lcom/fvision/camera/view/customview/MyDialog;->setDownloadVisible(Z)V
++
+     invoke-virtual {v0}, Lcom/fvision/camera/view/customview/MyDialog;->show()V
++    :no_selection
+ 
+     return-void
+ .end method
+--- a/smali/com/huiying/cameramjpeg/UvcCamera$4.smali
++++ b/smali/com/huiying/cameramjpeg/UvcCamera$4.smali
+@@ -58,6 +58,11 @@
+     :goto_0
+     iget-object v0, p0, Lcom/huiying/cameramjpeg/UvcCamera$4;->this$0:Lcom/huiying/cameramjpeg/UvcCamera;
+ 
++    invoke-static {v0}, Lcom/fvision/camera/export/PlaybackCopy;->checkEndpoint(Lcom/huiying/cameramjpeg/UvcCamera;)Z
++    move-result v1
++    if-nez v1, :stream_valid
++    return-void
++    :stream_valid
+     const/4 v1, 0x1
+ 
+     invoke-static {v0, v1}, Lcom/huiying/cameramjpeg/UvcCamera;->access$302(Lcom/huiying/cameramjpeg/UvcCamera;I)I
+--- a/smali/com/huiying/cameramjpeg/UvcCamera.smali
++++ b/smali/com/huiying/cameramjpeg/UvcCamera.smali
+@@ -159,6 +159,11 @@
+     .line 77
+     iput-boolean v0, p0, Lcom/huiying/cameramjpeg/UvcCamera;->isRegister:Z
+ 
++    # USB broadcasts can arrive before the first callback registers.
++    new-instance v2, Ljava/util/ArrayList;
++    invoke-direct {v2}, Ljava/util/ArrayList;-><init>()V
++    iput-object v2, p0, Lcom/huiying/cameramjpeg/UvcCamera;->listListener:Ljava/util/List;
++
+     .line 78
+     new-instance v2, Lcom/huiying/cameramjpeg/UvcCamera$1;
+ 
+@@ -2765,3 +2770,18 @@
+ 
+     return p1
+ .end method
++
++# Return the same active endpoint handle used by the vendor playback reader.
++.method public playbackHandle()J
++    .locals 2
++    iget-boolean v0, p0, Lcom/huiying/cameramjpeg/UvcCamera;->isInit:Z
++    if-eqz v0, :no_endpoint
++    iget v0, p0, Lcom/huiying/cameramjpeg/UvcCamera;->usbProtocol:I
++    const/16 v1, 0xc8
++    if-ne v0, v1, :no_endpoint
++    iget-wide v0, p0, Lcom/huiying/cameramjpeg/UvcCamera;->handler:J
++    return-wide v0
++    :no_endpoint
++    const-wide/16 v0, 0x0
++    return-wide v0
++.end method

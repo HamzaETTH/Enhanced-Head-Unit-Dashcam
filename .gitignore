@@ -1,0 +1,16 @@
+build/
+*.apk
+*.jks
+*.keystore
+*.pk8
+*.pem
+*.avi
+*.so
+*.jar
+*.dex
+*.class
+__pycache__/
+.gradle/
+.idea/
+local.properties
+tests/cp.txt

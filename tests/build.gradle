@@ -1,0 +1,20 @@
+
+repositories { google(); mavenCentral() }
+configurations { robo }
+configurations.robo.attributes {
+    attribute(TargetJvmEnvironment.TARGET_JVM_ENVIRONMENT_ATTRIBUTE, objects.named(TargetJvmEnvironment, "standard-jvm"))
+    attribute(Usage.USAGE_ATTRIBUTE, objects.named(Usage, Usage.JAVA_RUNTIME))
+}
+dependencies { robo 'org.robolectric:robolectric:4.14.1'; robo 'junit:junit:4.13.2' }
+tasks.register('classpathList') { doLast { file('cp.txt').text = configurations.robo.files.join('\n') } }
+
+configurations { sdk14; sdk15 }
+dependencies {
+    sdk14 'org.robolectric:android-all-instrumented:14-robolectric-10818077-i7'
+    sdk15 'org.robolectric:android-all-instrumented:15-robolectric-12650502-i7'
+}
+tasks.register('sdkJarsCopy', Copy) {
+    from configurations.sdk14
+    from configurations.sdk15
+    into layout.buildDirectory.dir('sdk')
+}
