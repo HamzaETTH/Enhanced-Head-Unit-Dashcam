@@ -265,11 +265,17 @@ public class ExportTest {
    fail("Transfer did not complete "+CmdManager.result+" "+ShadowToast.getTextOfLatestToast()+" "+ShadowLog.getLogsForTag("DashcamExport"));
  }
  @Test public void saveAndPlay() throws Exception {
-    DashcamExport.start(a,"MOV00012.avi",12);
+    DashcamExport.start(a,"MOV01875.avi",1875);
     waitForEnd();
     assertEquals(1,CmdManager.result);
     Dialog saved=ShadowDialog.getLatestDialog();
     assertTrue(saved.isShowing());
+    assertEquals("Open with…", ((Button)saved.findViewById(0x7f060068)).getText().toString());
+    assertEquals("Done", ((Button)saved.findViewById(0x7f06000a)).getText().toString());
+    View content=((ViewGroup)saved.findViewById(android.R.id.content)).getChildAt(0);
+    content.measure(View.MeasureSpec.makeMeasureSpec(572,View.MeasureSpec.EXACTLY),
+        View.MeasureSpec.makeMeasureSpec(720,View.MeasureSpec.AT_MOST));
+    draw(content,572,content.getMeasuredHeight(),"saved");
     saved.findViewById(0x7f060068).performClick();
     shadowOf(Looper.getMainLooper()).idle();
     assertTrue(a.isFinishing());
@@ -286,8 +292,8 @@ public class ExportTest {
     assertEquals("com.fvision.camera.fileProvider",view.getData().getAuthority());
     assertEquals("video/x-msvideo",view.getType());
     assertEquals(Intent.FLAG_GRANT_READ_URI_PERMISSION,view.getFlags());
-    assertTrue(view.getData().getPath().endsWith("/VIDEO/MOV00012.avi"));
-    assertArrayEquals(CmdManager.data,Files.readAllBytes(Paths.get(App.VIDEO_PATH,"MOV00012.avi")));
+    assertTrue(view.getData().getPath().endsWith("/VIDEO/MOV01875.avi"));
+    assertArrayEquals(CmdManager.data,Files.readAllBytes(Paths.get(App.VIDEO_PATH,"MOV01875.avi")));
  }
  @Test public void panel() throws Exception {
     com.fvision.camera.export.CameraPanel dialog = new com.fvision.camera.export.CameraPanel(a,"Downloading","MOV01875.avi");

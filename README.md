@@ -2,21 +2,43 @@
   <img src="screenshots/dashcam.svg" alt="" width="80">
 </p>
 <h1 align="center">Enhanced Head Unit Dashcam</h1>
-<p align="center">Fixes a USB startup crash in Traffic Safety Guard and saves dashcam recordings you can open in MX Player.</p>
+<p align="center">Fixes a USB startup crash in Traffic Safety Guard. <strong>Download videos to your head unit, copy them elsewhere or open them in MX Player.</strong></p>
 <p align="center">
   <a href="https://github.com/HamzaETTH/Enhanced-Head-Unit-Dashcam/releases/latest"><img src="https://img.shields.io/github/v/release/HamzaETTH/Enhanced-Head-Unit-Dashcam?label=Download%20APK&amp;color=197556&amp;style=for-the-badge" alt="Download the latest APK"></a>
   <img src="https://img.shields.io/badge/Android-13-143e56?style=for-the-badge&amp;logo=android&amp;logoColor=white" alt="Android 13">
   <img src="https://img.shields.io/badge/Qualcomm-QCM6125-143e56?style=for-the-badge" alt="Qualcomm QCM6125">
 </p>
 <p align="center">
+  <a href="#save-a-recording">Download &amp; playback</a> &nbsp;·&nbsp;
   <a href="#compatibility">Compatibility</a> &nbsp;·&nbsp;
-  <a href="#save-a-recording">Save a recording</a> &nbsp;·&nbsp;
   <a href="#screenshots">Screenshots</a> &nbsp;·&nbsp;
   <a href="#installation">Installation</a> &nbsp;·&nbsp;
   <a href="BUILDING.md">Build from source</a>
 </p>
 
-![Playback with larger timestamps, an hourly group and controls for protecting individual recordings](screenshots/playback.png)
+## Save a recording
+
+**Keep a copy on the head unit or watch it in another player.** The original stays on the dashcam card.
+
+| 1. Download a video | 2. Choose what to do with the copy |
+| --- | --- |
+| ![File options with Download highlighted](screenshots/video.png) | ![Saved AVI with Open with and Done buttons](screenshots/saved.png) |
+
+While parked, go to **Playback** → **Videos** or **Locked**. Touch and hold a recording, then tap **Download**. When it finishes, choose either option.
+
+- **Done** keeps the AVI in `/sdcard/uvccameramjpeg/VIDEO/`. Use a file manager to copy it to a USB drive or another device. Repeat downloads get a numbered filename.
+- **Open with…** keeps the same file and opens Android’s player chooser. Select **MX Player** or another compatible video player. We tested MX Player Pro on the head unit.
+
+> **Playback can pause recording.** Keep the screen open until the download finishes. On the tested camera, a 30-second clip takes about 30 seconds to save. The app returns to live view before opening the player so recording can resume. Check the recording indicator when you return.
+
+<details>
+<summary>How the download works and when to keep the card original</summary>
+
+![Real-time playback copy at 64 percent](screenshots/progress.png)
+
+The app checks for a usable AVI. If the direct download returns invalid data, it saves the camera’s playback stream as an indexed MJPEG/PCM AVI. A playback copy can differ in timing, resolution, frames or sound. Keep the card original if you need an exact copy. **Cancel** stops after the current camera request.
+
+</details>
 
 ## What changed
 
@@ -41,19 +63,6 @@ The preview can take about **20 seconds** to appear. The startup screen shows wh
 
 The patch targets a specific factory APK and its 32-bit ARM USB library. Other cameras, Android versions and head units are unverified. The [build guide](BUILDING.md) lists the supported input hash.
 
-## Save a recording
-
-**Use Playback while parked.** Browsing recordings and copying a clip can pause live recording.
-
-1. Tap the preview and choose **Playback**.
-2. Touch and hold a video in **Videos** or **Locked**, then choose **Download**.
-3. Keep Playback open until the copy finishes. On the tested camera a 30-second clip takes about 30 seconds.
-4. Choose **Open with…** and select a player. The app returns to live view first so recording can resume. Check the recording indicator when you return.
-
-Saved videos go to `/sdcard/uvccameramjpeg/VIDEO/`. Existing files keep their names. A second copy gets a numbered suffix. **Cancel** stops after the current camera request. Photos retain their separate file actions.
-
-The app checks for a usable AVI before publishing the file. When the camera’s direct download returns invalid data, it saves the camera’s playback stream as an indexed MJPEG/PCM AVI. **A playback copy can differ from the original in timing, resolution, frames or sound.** Keep the original on the card if you need the exact recording.
-
 ## Screenshots
 
 These are Android renders of the patched layouts using sample data. The solid background replaces the live view for privacy.
@@ -63,8 +72,8 @@ These are Android renders of the patched layouts using sample data. The solid ba
 | ![Recording in red and microphone enabled in teal](screenshots/controls.png) | ![Slashed mute icon and recording off](screenshots/controls-off.png) |
 | **Camera startup** | **Settings** |
 | ![Waiting for the first video frame with an elapsed timer](screenshots/connecting.png) | ![Recording duration and automatic or manual speed units](screenshots/units.png) |
-| **File actions** | **Download progress** |
-| ![Download, Delete and Cancel](screenshots/video.png) | ![Real-time playback copy at 64 percent](screenshots/progress.png) |
+
+![Playback with larger timestamps, an hourly group and controls for protecting individual recordings](screenshots/playback.png)
 
 ### Update
 
