@@ -115,9 +115,22 @@ public class ExportTest {
        ((TextView)dialog.findViewById(id("appversion"))).setText(a.getString(0x7f0a0005,"0224_v3.0.3_feites"));
        ((TextView)dialog.findViewById(id("deviceversion"))).setText(a.getString(0x7f0a001e,"0413_v4.7i"));
       }
-      if(n==2) dialog.setBackgroundColor(0xff14232e);
+      if(n==2) com.fvision.camera.export.CameraPanel.links(dialog);
       root.addView(dialog,new FrameLayout.LayoutParams(n==2?765:-2,-2,Gravity.CENTER));
       draw(root,1280,720,"prompt"+n);
+    }
+ }
+ @Test public void releaseLinks() throws Exception {
+    View view=a.getLayoutInflater().inflate(0x7f070008,null);
+    com.fvision.camera.export.CameraPanel.links(view);
+    int[] links={0x7f06006b,0x7f06006c};
+    String[] suffix={"","/Enhanced-Head-Unit-Dashcam/releases/latest"};
+    for(int i=0;i<links.length;i++){
+       assertTrue(view.findViewById(links[i]).performClick());
+       Intent intent=shadowOf(a).getNextStartedActivity();
+       assertNotNull(intent);
+       assertEquals(Intent.ACTION_VIEW,intent.getAction());
+       assertEquals("https://github.com/HamzaETTH"+suffix[i],intent.getDataString());
     }
  }
  @Test public void controls() throws Exception {

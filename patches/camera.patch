@@ -66,15 +66,52 @@
 +    android:layout_width="match_parent" android:layout_height="40dp" />
 --- a/res/layout/dialog_about.xml
 +++ b/res/layout/dialog_about.xml
-@@ -1,7 +1,7 @@
+@@ -1,18 +1,31 @@
  <?xml version="1.0" encoding="utf-8"?>
- <ScrollView android:layout_width="fill_parent" android:layout_height="fill_parent"
-   xmlns:android="http://schemas.android.com/apk/res/android">
+-<ScrollView android:layout_width="fill_parent" android:layout_height="fill_parent"
+-  xmlns:android="http://schemas.android.com/apk/res/android">
 -    <LinearLayout android:orientation="vertical" android:background="#33000000" android:layout_width="fill_parent" android:layout_height="fill_parent">
-+    <LinearLayout android:orientation="vertical" android:background="@drawable/camera_panel" android:layout_width="fill_parent" android:layout_height="fill_parent">
-         <LinearLayout android:orientation="vertical" android:padding="48.0px" android:layout_width="fill_parent" android:layout_height="wrap_content">
-             <TextView android:textSize="@dimen/about_text_size" android:textColor="@color/WHITE" android:id="@id/appversion" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="当前版本:" />
-             <TextView android:textSize="@dimen/about_text_size" android:textColor="@color/WHITE" android:id="@id/deviceversion" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="24.0px" android:text="固件版本:" />
+-        <LinearLayout android:orientation="vertical" android:padding="48.0px" android:layout_width="fill_parent" android:layout_height="wrap_content">
+-            <TextView android:textSize="@dimen/about_text_size" android:textColor="@color/WHITE" android:id="@id/appversion" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="当前版本:" />
+-            <TextView android:textSize="@dimen/about_text_size" android:textColor="@color/WHITE" android:id="@id/deviceversion" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="24.0px" android:text="固件版本:" />
++<ScrollView xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="wrap_content">
++    <LinearLayout android:orientation="vertical" android:background="@drawable/camera_panel" android:padding="24dp" android:layout_width="match_parent" android:layout_height="wrap_content">
++        <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content">
++            <TextView android:text="Dashcam v1.0.1" android:textColor="#fff5faff" android:fontFamily="sans-serif-medium" android:textSize="23sp"
++                android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" />
++            <TextView android:id="@id/github_author" android:text="Made by HamzaETTH" android:textColor="#ff7fdffc" android:textSize="17sp"
++                android:contentDescription="Made by HamzaETTH, GitHub profile" android:focusable="true" android:gravity="center"
++                android:background="?android:attr/selectableItemBackground" android:paddingLeft="8dp" android:paddingRight="8dp"
++                android:layout_width="wrap_content" android:layout_height="48dp" />
+         </LinearLayout>
+-        <View android:background="@color/BLACK" android:layout_width="fill_parent" android:layout_height="0.9dip" />
+-        <TextView android:textSize="@dimen/about_text_size" android:textColor="@color/main_color" android:gravity="center" android:id="@id/check_update" android:padding="16.0px" android:layout_width="fill_parent" android:layout_height="wrap_content" android:text="@string/checkupdate" />
+-        <View android:background="@color/BLACK" android:layout_width="fill_parent" android:layout_height="0.9dip" />
+-        <TextView android:textSize="@dimen/about_text_size" android:textColor="@color/main_color" android:gravity="center" android:id="@id/check_dev_update" android:padding="16.0px" android:layout_width="fill_parent" android:layout_height="wrap_content" android:text="@string/checkdevupdate" />
+-        <View android:background="@color/BLACK" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="0.9dip" />
+-        <TextView android:textSize="@dimen/about_text_size" android:textColor="@color/main_color" android:gravity="center" android:id="@id/test_get_pic" android:padding="16.0px" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="wrap_content" android:text="获取图片" />
+-        <View android:background="@color/BLACK" android:layout_width="fill_parent" android:layout_height="0.9dip" />
+-        <TextView android:textSize="@dimen/about_text_size" android:textColor="@color/main_color" android:gravity="center" android:id="@id/back" android:padding="16.0px" android:layout_width="fill_parent" android:layout_height="wrap_content" android:text="@string/back" />
++        <Button android:id="@id/github_release" android:text="Get the latest APK on GitHub" android:textAllCaps="false"
++            android:background="@drawable/action_save" android:textColor="#ff032637" android:textSize="18sp"
++            android:layout_marginTop="8dp" android:layout_width="match_parent" android:layout_height="52dp" />
++        <View android:background="#ff324652" android:layout_marginTop="22dp" android:layout_width="match_parent" android:layout_height="1dp" />
++        <TextView android:id="@id/appversion" android:textSize="18sp" android:textColor="#ffdae9f3"
++            android:layout_marginTop="20dp" android:layout_width="match_parent" android:layout_height="wrap_content" />
++        <TextView android:id="@id/deviceversion" android:textSize="18sp" android:textColor="#ffdae9f3"
++            android:layout_marginTop="8dp" android:layout_width="match_parent" android:layout_height="wrap_content" />
++        <LinearLayout android:layout_marginTop="18dp" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content">
++            <Button android:id="@id/check_update" android:text="Vendor app updates" android:textAllCaps="false" android:background="@drawable/action_cancel"
++                android:textColor="#ffe6f2fb" android:textSize="16sp" android:layout_width="0dp" android:layout_weight="1" android:layout_height="48dp" />
++            <Space android:layout_width="12dp" android:layout_height="1dp" />
++            <Button android:id="@id/check_dev_update" android:text="Firmware updates" android:textAllCaps="false" android:background="@drawable/action_cancel"
++                android:textColor="#ffe6f2fb" android:textSize="16sp" android:layout_width="0dp" android:layout_weight="1" android:layout_height="48dp" />
++        </LinearLayout>
++        <TextView android:id="@id/test_get_pic" android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content" />
++        <Button android:id="@id/back" android:text="@string/back" android:textAllCaps="false" android:background="@drawable/action_cancel"
++            android:textColor="#ffe6f2fb" android:textSize="17sp" android:layout_gravity="right" android:layout_marginTop="20dp" android:layout_width="120dp" android:layout_height="48dp" />
+     </LinearLayout>
+ </ScrollView>
 --- a/res/layout/dialog_setting.xml
 +++ b/res/layout/dialog_setting.xml
 @@ -1,28 +1,37 @@
@@ -480,13 +517,15 @@
  </resources>
 --- a/res/values/ids.xml
 +++ b/res/values/ids.xml
-@@ -100,4 +100,7 @@
+@@ -100,4 +100,9 @@
      <item type="id" name="video_durtion" />
      <item type="id" name="video_durtion_layout" />
      <item type="id" name="video_time" />
 +    <item type="id" name="download" />
 +    <item type="id" name="rbSpeedUnitAuto" />
 +    <item type="id" name="clip_lock" />
++    <item type="id" name="github_author" />
++    <item type="id" name="github_release" />
  </resources>
 --- a/res/values/public.xml
 +++ b/res/values/public.xml
@@ -517,7 +556,7 @@
      <public type="style" name="AppTheme" id="0x7f0b0000" />
      <public type="style" name="AppTheme.AppBarOverlay" id="0x7f0b0001" />
      <public type="style" name="AppTheme.FullScreen" id="0x7f0b0002" />
-@@ -342,4 +348,15 @@
+@@ -342,4 +348,17 @@
      <public type="style" name="dialog" id="0x7f0b000a" />
      <public type="xml" name="device_filter" id="0x7f0d0000" />
      <public type="xml" name="file_paths" id="0x7f0d0001" />
@@ -532,6 +571,8 @@
 +    <public type="string" name="live_menu" id="0x7f0a006e" />
 +    <public type="string" name="live_float" id="0x7f0a006f" />
 +    <public type="string" name="live_back" id="0x7f0a0070" />
++    <public type="id" name="github_author" id="0x7f06006b" />
++    <public type="id" name="github_release" id="0x7f06006c" />
  </resources>
 --- a/res/values/strings.xml
 +++ b/res/values/strings.xml
@@ -1016,6 +1057,16 @@
  
      .line 67
      iget-object p2, p2, Lcom/fvision/camera/view/adapter/HeaderListAdapter$ViewHolder;->filename:Landroid/widget/TextView;
+--- a/smali/com/fvision/camera/view/customview/DialogAbout.smali
++++ b/smali/com/fvision/camera/view/customview/DialogAbout.smali
+@@ -108,6 +108,7 @@
+ 
+     .line 47
+     invoke-virtual {p0, p1, v0}, Lcom/fvision/camera/view/customview/DialogAbout;->setContentView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
++    invoke-static {p1}, Lcom/fvision/camera/export/CameraPanel;->links(Landroid/view/View;)V
+ 
+     const p1, 0x7f060005
+ 
 --- a/smali/com/fvision/camera/view/customview/DialogSetting.smali
 +++ b/smali/com/fvision/camera/view/customview/DialogSetting.smali
 @@ -46,11 +46,13 @@

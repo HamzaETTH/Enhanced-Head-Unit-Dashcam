@@ -28,7 +28,7 @@ The preview can take about **20 seconds** to appear. The startup screen shows wh
 - **Recording and mic status.** The camera reports both states. Recording turns red, Mic on turns teal, and a slash marks a muted microphone.
 - **Playback.** Videos, Locked and Photos have larger timestamps and Today or Yesterday headings. On compatible cameras, the open padlock lets you confirm protection for one recording.
 - **Speed units.** Choose Auto, km/h or mph in Settings. Auto checks the serving network country, time zone and locale, in that order. It uses mph for the US and UK. Manual selection takes precedence.
-- **Clearer dialogs.** File actions, progress, update results and memory card warnings have separate prompts. Update still checks the vendor’s versions. Get this patch from GitHub.
+- **Clearer dialogs.** File actions, progress, update results and memory card warnings have separate prompts. Open **Update** for the latest GitHub APK or the author’s profile. Vendor app and firmware checks are separate.
 
 ## Compatibility
 
@@ -66,6 +66,12 @@ These are Android renders of the patched layouts using sample data. The solid ba
 | **File actions** | **Download progress** |
 | ![Download, Delete and Cancel](screenshots/video.png) | ![Real-time playback copy at 64 percent](screenshots/progress.png) |
 
+### Update
+
+**Made by HamzaETTH** opens the [GitHub profile](https://github.com/HamzaETTH). **Get the latest APK on GitHub** opens the [current release](https://github.com/HamzaETTH/Enhanced-Head-Unit-Dashcam/releases/latest). You choose whether to download and install it.
+
+![Patch version and GitHub links above the vendor app and firmware updates](screenshots/update.png)
+
 ## Installation
 
 [Download the signed APK](https://github.com/HamzaETTH/Enhanced-Head-Unit-Dashcam/releases/latest) and read [Installation and rollback](INSTALL.md) first. Back up your current APK and recordings. Android requires matching signing certificates for an in-place update.
@@ -84,4 +90,4 @@ Custom apps and tools for Microntek Android head units.
 
 ---
 
-Made by [Hamza E](https://github.com/HamzaETTH) · Independent modification of Traffic Safety Guard · [Report an issue](https://github.com/HamzaETTH/Enhanced-Head-Unit-Dashcam/issues)
+Made by [HamzaETTH](https://github.com/HamzaETTH) · Independent modification of Traffic Safety Guard · [Report an issue](https://github.com/HamzaETTH/Enhanced-Head-Unit-Dashcam/issues)

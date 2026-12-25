@@ -55,6 +55,24 @@ public final class CameraPanel extends Dialog {
         panel.show();
     }
 
+    public static void links(View root) {
+        String profile = "https://github.com/HamzaETTH";
+        root.findViewById(0x7f06006b).setOnClickListener(v -> openLink(v,profile));
+        root.findViewById(0x7f06006c).setOnClickListener(v ->
+                openLink(v,profile+"/Enhanced-Head-Unit-Dashcam/releases/latest"));
+    }
+
+    private static void openLink(View view,String url) {
+        try {
+            view.getContext().startActivity(new android.content.Intent(
+                    android.content.Intent.ACTION_VIEW,android.net.Uri.parse(url))
+                    .addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK));
+        } catch (android.content.ActivityNotFoundException | SecurityException ex) {
+            android.widget.Toast.makeText(view.getContext(),"Open in a browser: "+url,
+                    android.widget.Toast.LENGTH_LONG).show();
+        }
+    }
+
     public static void setup(Dialog dialog, Context context) {
         if (!(context instanceof Activity)) return;
         Activity activity = (Activity)context;
