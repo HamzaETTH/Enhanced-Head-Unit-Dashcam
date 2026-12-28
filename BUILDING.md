@@ -23,6 +23,8 @@ apksigner sign --ks your-test.keystore --out dashcam-signed.apk build/run1/dashc
 apksigner verify --verbose --print-certs dashcam-signed.apk
 ```
 
+The optional [reporting configuration](INSIGHTS.md) runs before the final alignment and signing. The diagnostics client requires Android 8 or later. The older Android path leaves reporting disabled.
+
 ## What the build changes
 
 - `patches/camera.patch` changes existing resources and Smali. `overlay/` supplies new resources and the file dialog callback. The vendor manifest and package name stay intact.

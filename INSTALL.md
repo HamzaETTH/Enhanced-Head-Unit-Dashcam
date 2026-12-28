@@ -16,7 +16,7 @@ adb -s SERIAL shell getprop ro.product.model
 adb -s SERIAL shell pm path com.fvision.camera
 adb -s SERIAL pull APK_PATH before-dashcam.apk
 apksigner verify --print-certs before-dashcam.apk
-apksigner verify --print-certs Enhanced-Head-Unit-Dashcam-v1.0.1.apk
+apksigner verify --print-certs Enhanced-Head-Unit-Dashcam-v1.0.2.apk
 ```
 
 The release certificate SHA-256 is `a40da80a59d170caa950cf15c18c454d47a39b26989d8b640ecd745ba71bf5dc`. If your installed package has a different signer, stop. Do not uninstall a factory or system app to force the update.
@@ -24,7 +24,7 @@ The release certificate SHA-256 is `a40da80a59d170caa950cf15c18c454d47a39b26989d
 ## Install
 
 ```sh
-adb -s SERIAL install -r Enhanced-Head-Unit-Dashcam-v1.0.1.apk
+adb -s SERIAL install -r Enhanced-Head-Unit-Dashcam-v1.0.2.apk
 ```
 
 Open **Traffic Safety Guard** from the launcher. Allow USB access when prompted. Wait for the preview and check **Recording** and the microphone state. If your model shows a different camera or firmware, compatibility is unverified. A signature mismatch or downgrade error means Android declined the update. Keep the installed app in place.

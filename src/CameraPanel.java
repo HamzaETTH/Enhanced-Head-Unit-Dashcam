@@ -76,6 +76,13 @@ public final class CameraPanel extends Dialog {
     public static void setup(Dialog dialog, Context context) {
         if (!(context instanceof Activity)) return;
         Activity activity = (Activity)context;
+        View privacy = dialog.findViewById(android.R.id.button3);
+        if (android.os.Build.VERSION.SDK_INT >= 26) {
+            privacy.setOnClickListener(v -> {
+                dialog.dismiss();
+                io.github.hamzaetth.insights.InsightsHost.show(activity);
+            });
+        } else privacy.setVisibility(View.INVISIBLE);
         View format = dialog.findViewById(0x7f060036);
         format.setOnClickListener(v -> {
             if (activity.isFinishing()) return;
