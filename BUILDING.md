@@ -42,6 +42,20 @@ The build runs the mock transfer tests. Add `--fixture fixture.avi` for a real A
 ffmpeg -f lavfi -i testsrc2=size=320x192:rate=15 -f lavfi -i sine=frequency=440:sample_rate=16000 -t 2 -c:v mjpeg -q:v 5 -c:a pcm_s16le -ac 1 fixture.avi
 ```
 
+### Time a local save
+
+Run from the repository root with JDK 17 and FFmpeg. Use the same synthetic clip for both revisions. The benchmark reads it into memory, simulates camera reads and checks the saved bytes after each timed run.
+
+```sh
+ffmpeg -f lavfi -i testsrc2=size=1280x720:rate=25 -f lavfi -i sine=frequency=440:sample_rate=16000 -t 30 -c:v mjpeg -q:v 5 -c:a pcm_s16le -ac 1 clip.avi
+javac --release 8 -d build/bench src/RecordingTransfer.java tests/TransferBenchmark.java
+java -Xms512m -Xmx512m -cp build/bench com.fvision.camera.export.TransferBenchmark clip.avi
+```
+
+Iterations −2 through 0 warm up the JVM. Compare the medians for 1 through 9. `verify_ms` measures the AVI check after 100% progress. `save_ms` includes that check, the mock transfer, disk writes and final rename. Neither column measures USB or real-time playback.
+
+### Native and UI tests
+
 For the optional native error-path test, install Unicorn 2.x in a separate Python environment and run `python native/test_usb_guard.py build/run1/tree`. This exercises seven return paths of the actual Thumb routine under emulation, including failures and success.
 
 The UI suite uses Gradle 8.9 with JDK 17 to resolve Robolectric 4.14.1 and Android test dependencies. It uses the rebuilt resource APK and simulated camera responses. Run from the repository root.

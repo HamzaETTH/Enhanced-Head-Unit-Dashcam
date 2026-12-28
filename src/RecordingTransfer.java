@@ -123,6 +123,7 @@ final class RecordingTransfer {
         try (RandomAccessFile in = new RandomAccessFile(file, "r")) {
             long length = in.length();
             byte[] header = new byte[12];
+            byte[] block = new byte[64 * 1024];
             int frames = 0;
             long declared = 0;
             long pos = 0;
@@ -145,7 +146,7 @@ final class RecordingTransfer {
                     if (tag(header, 0, "LIST") && size >= 4) {
                         in.readFully(header, 8, 4);
                         if (tag(header, 8, "movi")) {
-                            frames += videoFrames(in, data + 4, data + size, false);
+                            frames += videoFrames(in, data + 4, data + size, false, block);
                         } else if (tag(header, 8, "hdrl") && size >= 32) {
                             in.readFully(header, 0, 8);
                             if (tag(header, 0, "avih") && uint(header, 4) >= 20) {
@@ -168,9 +169,9 @@ final class RecordingTransfer {
         }
     }
 
-    private static int videoFrames(RandomAccessFile in, long pos, long end, boolean nested) throws IOException {
+    private static int videoFrames(RandomAccessFile in, long pos, long end, boolean nested,
+                                   byte[] block) throws IOException {
         int count = 0;
-        byte[] block = new byte[CHUNK];
         while (pos + 8 <= end) {
             in.seek(pos);
             in.readFully(block, 0, 8);
@@ -183,7 +184,7 @@ final class RecordingTransfer {
             }
             if (tag(block, 0, "LIST") && !nested && size >= 4) {
                 in.readFully(block, 8, 4);
-                if (tag(block, 8, "rec ")) count += videoFrames(in, data + 4, data + size, true);
+                if (tag(block, 8, "rec ")) count += videoFrames(in, data + 4, data + size, true, block);
             } else if ((tag(block, 2, "dc") || tag(block, 2, "db")) && size > 0) {
                 // Silence and JUNK alignment are legal. Only inspect the video payload.
                 boolean compressed = block[3] == 'c';
@@ -192,13 +193,21 @@ final class RecordingTransfer {
                 for (long left = size; left > 0;) {
                     int n = (int) Math.min(left, block.length);
                     in.readFully(block, 0, n);
-                    for (int i = 0; i < n; i++) {
-                        if (block[i] != 0) {
-                            hasData = true;
-                            zeros = 0;
-                        } else if (compressed && ++zeros >= CHUNK) {
+                    // A CHUNK-long zero run must fill a slice or cross its edge.
+                    // Carry the trailing zeros across slices and reads within this frame.
+                    for (int start = 0; start < n; start += CHUNK) {
+                        int limit = Math.min(start + CHUNK, n);
+                        int first = start;
+                        while (first < limit && block[first] == 0) first++;
+                        if (compressed && zeros + (first - start) >= CHUNK) {
                             throw new IOException("Empty camera block in video at " + pos);
                         }
+                        if (first == limit) continue;
+                        hasData = true;
+                        if (!compressed) continue;
+                        int last = limit - 1;
+                        while (last > first && block[last] == 0) last--;
+                        zeros = limit - 1 - last;
                     }
                     left -= n;
                 }

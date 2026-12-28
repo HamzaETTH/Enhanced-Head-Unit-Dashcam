@@ -56,6 +56,8 @@ final class RecordingTransferTest {
         check(zeros.closed.equals(Arrays.asList(false)), "midstream zero block aborts");
         checkOnly(bad);
 
+        checkVideoBlocks(root.resolve("blocks.avi"));
+
         Fake echo = new Fake(128) {
             @Override public int open(String name) { return 0x30564f4d; }
         };
@@ -115,6 +117,29 @@ final class RecordingTransferTest {
             check(fixture.closed.equals(Arrays.asList(true)), "real AVI fixture finished");
         }
         System.out.println("Recording transfer: " + checks + " checks passed with a mock camera");
+    }
+
+    private static void checkVideoBlocks(Path path) throws IOException {
+        // One compressed frame begins at byte 32. Check aligned runs, runs spanning
+        // two reads, and runs ending in the final short slice.
+        for (int start : new int[] {0, 1, 4096, 8192, 65535, 65536, 65537}) {
+            byte[] avi = new Fake(32 + start + 8192).data;
+            Arrays.fill(avi, 32, avi.length, (byte) 1);
+            Arrays.fill(avi, 32 + start, avi.length - 1, (byte) 0);
+            Files.write(path, avi);
+            RecordingTransfer.verify(path.toFile()); // 8191 zeros are legal
+            avi[avi.length - 1] = 0;
+            Files.write(path, avi);
+            reject(() -> RecordingTransfer.verify(path.toFile()), "Empty camera block");
+        }
+        byte[] raw = new Fake(32 + 65537).data;
+        raw[27] = 'b'; // uncompressed 00db may contain long black regions
+        Arrays.fill(raw, 32, raw.length, (byte) 0);
+        Files.write(path, raw);
+        reject(() -> RecordingTransfer.verify(path.toFile()), "Empty frame");
+        raw[raw.length - 1] = 1;
+        Files.write(path, raw);
+        RecordingTransfer.verify(path.toFile());
     }
 
     private static void checkOnly(File dir, String... names) {
