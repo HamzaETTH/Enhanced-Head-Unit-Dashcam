@@ -2,7 +2,8 @@
   <img src="screenshots/dashcam.svg" alt="" width="80">
 </p>
 <h1 align="center">Enhanced Head Unit Dashcam</h1>
-<p align="center">Save dashcam clips from Traffic Safety Guard to your head unit and watch them in MX Player.</p>
+<p align="center">Keep the live dashcam over your map with <strong>picture-in-picture (PiP)</strong> or beside it in <strong>split screen</strong>.<br>
+Save clips from Traffic Safety Guard to your head unit, copy them to USB or watch them in MX Player.</p>
 <p align="center">
   <a href="https://github.com/HamzaETTH/Enhanced-Head-Unit-Dashcam/releases/latest"><img src="https://img.shields.io/github/v/release/HamzaETTH/Enhanced-Head-Unit-Dashcam?label=Download%20APK&amp;color=197556&amp;style=for-the-badge" alt="Download the latest APK"></a>
   <img src="https://img.shields.io/badge/Android-13-143e56?style=for-the-badge&amp;logo=android&amp;logoColor=white" alt="Android 13">
@@ -10,6 +11,7 @@
 </p>
 <p align="center">
   <a href="#save-a-recording">Download &amp; playback</a> &nbsp;·&nbsp;
+  <a href="#pip-and-split-screen">PiP &amp; split screen</a> &nbsp;·&nbsp;
   <a href="#compatibility">Compatibility</a> &nbsp;·&nbsp;
   <a href="#screenshots">Screenshots</a> &nbsp;·&nbsp;
   <a href="#installation">Installation</a> &nbsp;·&nbsp;
@@ -40,11 +42,20 @@ If you tap **Cancel**, the app finishes the current camera request before it sto
 
 </details>
 
+## PiP and split screen
+
+| Where you want the live video | How to set it up while parked |
+| --- | --- |
+| **Picture-in-picture (PiP)** over your map | Tap the live video, then **PiP** on the right. If prompted, allow Traffic Safety Guard to **Display over other apps**. Open your navigation app. |
+| **Split screen** beside your map | Open **Recent apps**, choose **Split screen** for Traffic Safety Guard, then select your navigation app. This option depends on your head unit’s launcher and firmware. |
+
+This version replaces the unlabeled floating-window icon with a **PiP** button and explains which permission to allow. For side-by-side viewing, use the head unit’s split-screen controls.
+
 ## Live view
 
 A failed USB read could crash Traffic Safety Guard at startup. This version fixes that crash. The picture can take about 20 seconds to appear. While you wait, you can see whether the app is looking for the USB camera or waiting for video.
 
-- Tap the video to show the recording, microphone, lock, photo and picture-in-picture controls.
+- Tap the video to show the recording, microphone, lock and photo controls.
 - Open **Playback** to browse videos, locked clips and photos by date.
 - Choose **Auto**, **km/h** or **mph** in **Settings**.
 
@@ -60,7 +71,7 @@ A failed USB read could crash Traffic Safety Guard at startup. This version fixe
 
 | Live controls | Muted and recording off |
 | --- | --- |
-| ![Recording in red and microphone enabled in teal](screenshots/controls.png) | ![Slashed mute icon and recording off](screenshots/controls-off.png) |
+| ![Live controls with PiP below Update on the right, recording in red and microphone enabled in teal](screenshots/controls.png) | ![Slashed mute icon and recording off](screenshots/controls-off.png) |
 | **Camera startup** | **Settings** |
 | ![Waiting for the first video frame with an elapsed timer](screenshots/connecting.png) | ![Recording duration and automatic or manual speed units](screenshots/units.png) |
 
