@@ -33,7 +33,7 @@ for line in a.cp.read_text(encoding="utf-8").splitlines():
 cp.append(next(a.jars.glob("android-all-instrumented-14-*.jar")))
 libs = os.pathsep.join(map(str, cp))
 args = ["-cp", str(a.sdk/"platforms/android-34/android.jar")+os.pathsep+libs,
-        "-encoding", "UTF-8", "-d", classes, *(root/"tests/ui").rglob("*.java"), *(root/"src").glob("*.java")]
+        "-encoding", "UTF-8", "-d", classes, *(root/"tests/ui").rglob("*.java"), *(root/"src").rglob("*.java")]
 (work/"args.txt").write_text("\n".join('"'+str(v).replace("\\","/")+'"' for v in args), encoding="utf-8")
 subprocess.run([a.jdk/"bin/javac", "@args.txt"], cwd=work, check=True)
 subprocess.run([a.jdk/"bin/java", "-Xmx1500m", "-Drobolectric.dependency.dir="+str(a.jars),

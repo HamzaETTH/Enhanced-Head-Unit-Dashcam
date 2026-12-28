@@ -16,6 +16,8 @@
   <a href="BUILDING.md">Build from source</a>
 </p>
 
+**App reporting.** The signed build reports usage, device specifications, app versions and anonymous crashes. Settings → **Diagnostics & privacy** lets you turn off crash reports. First-use GPS and IP sharing are optional and off by default. [What gets sent](INSIGHTS.md)
+
 ## Save a recording
 
 **Keep a copy on the head unit or watch it in another player.** The original stays on the dashcam card.
@@ -94,7 +96,7 @@ Custom apps and tools for Microntek Android head units.
 | Project | What it does | Availability |
 | --- | --- | --- |
 | [Enhanced Head Unit Phone](https://github.com/HamzaETTH/Enhanced-Head-Unit-Phone) | Make Bluetooth calls, search contacts and minimize calls to a floating timer. | [APK](https://github.com/HamzaETTH/Enhanced-Head-Unit-Phone/releases/latest) |
-| [Enhanced Head Unit Backup Camera](https://github.com/HamzaETTH/Enhanced-Head-Unit-Backup-Camera) | Automatically select the rear camera on launch, full screen or in split screen. | [APK](https://github.com/HamzaETTH/Enhanced-Head-Unit-Backup-Camera/releases/latest/download/Enhanced-Head-Unit-Backup-Camera.apk) |
+| [Enhanced Head Unit Backup Camera](https://github.com/HamzaETTH/Enhanced-Head-Unit-Backup-Camera) | Custom F-Cam with rear selection, movable controls and picture-in-picture. | [APK](https://github.com/HamzaETTH/Enhanced-Head-Unit-Backup-Camera/releases/download/fcam-1.1.2/FCam-1.1.2.apk) |
 | [Enhanced Head Unit Dashcam](https://github.com/HamzaETTH/Enhanced-Head-Unit-Dashcam) | Fix a Traffic Safety Guard USB crash and save recordings for external players. | [APK](https://github.com/HamzaETTH/Enhanced-Head-Unit-Dashcam/releases/latest) |
 
 ---
